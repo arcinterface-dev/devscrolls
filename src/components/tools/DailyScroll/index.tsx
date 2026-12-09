@@ -1713,15 +1713,20 @@ export default function DailyScroll() {
                   <textarea
                     autoFocus
                     ref={inputRef}
-                    rows={2}
+                    rows={1}
                     className={styles.taskInputPalette}
-                    placeholder={currentDateStr === tomorrowStr ? "Plan tomorrow with details... (Shift+Enter for new line, Enter to add)" : "Add a multi-line task with details... (Shift+Enter for new line, Enter to add)"}
+                    placeholder={currentDateStr === tomorrowStr ? "Plan tomorrow... (Shift+Enter for new line)" : "Add a task... (Shift+Enter for new line)"}
                     value={inputValue}
-                    onChange={(e) => setInputValue(e.target.value)}
+                    onChange={(e) => {
+                      setInputValue(e.target.value);
+                      e.target.style.height = '42px';
+                      e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`;
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && !e.shiftKey) {
                         e.preventDefault();
                         addTask();
+                        if (inputRef.current) inputRef.current.style.height = '42px';
                       }
                     }}
                   />
@@ -1730,6 +1735,9 @@ export default function DailyScroll() {
                       <button
                         type="submit"
                         className={styles.inputSubmitBtn}
+                        onClick={() => {
+                          if (inputRef.current) inputRef.current.style.height = '42px';
+                        }}
                         title="Add Task (Enter)"
                       >
                         Add ↵
@@ -1737,7 +1745,10 @@ export default function DailyScroll() {
                       <button 
                         type="button" 
                         className={styles.inputClearBtn} 
-                        onClick={() => setInputValue('')} 
+                        onClick={() => {
+                          setInputValue('');
+                          if (inputRef.current) inputRef.current.style.height = '42px';
+                        }} 
                         title="Clear text"
                       >
                         ✕
