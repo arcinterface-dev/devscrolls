@@ -23,19 +23,19 @@ if not (REPO_ROOT / "src").exists() and (REPO_ROOT / "myblog" / "src").exists():
     REPO_ROOT = REPO_ROOT / "myblog"
 
 # Hard token budget constants
-MAX_PLAN_INPUT_TOKENS = 2000
-MAX_PLAN_OUTPUT_TOKENS = 800
-MAX_CODE_INPUT_TOKENS = 4000
-MAX_CODE_OUTPUT_TOKENS = 1500
-MAX_FIX_INPUT_TOKENS = 2000
-MAX_FIX_OUTPUT_TOKENS = 1000
-HARD_TASK_TOKEN_CEILING = 10000
+MAX_PLAN_INPUT_TOKENS = 2500
+MAX_PLAN_OUTPUT_TOKENS = 2048
+MAX_CODE_INPUT_TOKENS = 6000
+MAX_CODE_OUTPUT_TOKENS = 8192
+MAX_FIX_INPUT_TOKENS = 3000
+MAX_FIX_OUTPUT_TOKENS = 6144
+HARD_TASK_TOKEN_CEILING = 15000
 
 
 class PlanStructuredOutput(BaseModel):
     target_files: List[str] = Field(description="Exact file paths to edit, e.g. ['src/components/Header.astro']")
-    action_summary: str = Field(description="Bullet points describing the change")
-    diff_preview: str = Field(description="Brief code snippet or unified diff preview")
+    action_summary: str = Field(description="Concise 1-3 bullet points describing the change")
+    diff_preview: str = Field(description="Very brief 3-8 line preview snippet of the core edit")
     risk_level: RiskLevel = Field(default="Low")
 
 

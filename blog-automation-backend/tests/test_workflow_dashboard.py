@@ -155,3 +155,40 @@ def test_github_verify_callback_updates_run():
         )
         assert resp.status_code == 200
         assert resp.json()["workflow_status"] == "awaiting_approval"
+
+
+@pytest.mark.asyncio
+async def test_gemini_structured_retries_on_truncated_json():
+    from pydantic import BaseModel
+    from app.ai.providers.gemini_provider import GeminiProvider
+
+    class SamplePlan(BaseModel):
+        target_files: list[str]
+        action_summary: str
+
+    provider = GeminiProvider(api_key="test-key", model="gemini-3.5-flash")
+
+    truncated_resp = MagicMock()
+    truncated_resp.text = '{"target_files": ["src/components/Footer.astro'
+    truncated_resp.usage_metadata = MagicMock(prompt_token_count=50, candidates_token_count=20)
+
+    valid_resp = MagicMock()
+    valid_resp.text = '{"target_files": ["src/components/Footer.astro"], "action_summary": "Updated footer"}'
+    valid_resp.usage_metadata = MagicMock(prompt_token_count=50, candidates_token_count=30)
+
+    with patch.object(
+        provider,
+        "_call_with_retry_and_fallback",
+        AsyncMock(side_effect=[(truncated_resp, "gemini-3.5-flash"), (valid_resp, "gemini-3.5-flash")]),
+    ) as mock_call:
+        parsed, usage = await provider.generate_structured(
+            system_prompt="sys",
+            user_prompt="usr",
+            response_schema=SamplePlan,
+            max_tokens=800,
+        )
+        assert parsed.target_files == ["src/components/Footer.astro"]
+        assert mock_call.await_count == 2
+        # First call must apply safe floor (>=4096) so thinking models don't starve JSON output
+        assert mock_call.await_args_list[0].kwargs["config"].max_output_tokens >= 4096
+        assert mock_call.await_args_list[1].kwargs["config"].thinking_config.thinking_budget == 0

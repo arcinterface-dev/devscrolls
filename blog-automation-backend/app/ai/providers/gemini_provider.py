@@ -109,36 +109,41 @@ class GeminiProvider(AIProvider):
 
         last_err = None
         for model in candidate_models:
-            for attempt in range(1, 4):
+            active_config = config
+            for attempt in range(1, 3):
                 try:
-                    logger.info(f"Gemini invoking model '{model}' (attempt {attempt}/3)...")
+                    logger.info(f"Gemini invoking model '{model}' (attempt {attempt}/2)...")
                     def _call():
                         return client.models.generate_content(
                             model=model,
                             contents=contents,
-                            config=config
+                            config=active_config
                         )
                     response = await asyncio.to_thread(_call)
                     return response, model
                 except Exception as e:
                     last_err = e
                     err_str = str(e).lower()
+                    if "thinking" in err_str and hasattr(active_config, "thinking_config") and active_config.thinking_config is not None:
+                        logger.warning(f"Model '{model}' rejected thinking_config; retrying without thinking_config...")
+                        active_config = active_config.model_copy(update={"thinking_config": None})
+                        continue
                     is_transient = any(
                         code in err_str
                         for code in ["503", "unavailable", "high demand", "429", "resource_exhausted", "quota", "timeout"]
                     )
-                    if is_transient:
-                        backoff = 2 ** attempt
+                    if is_transient and attempt < 2:
+                        backoff = 1.5 * attempt
                         logger.warning(
                             f"Gemini model '{model}' returned transient error on attempt {attempt}: {e}. "
                             f"Retrying in {backoff}s..."
                         )
                         await asyncio.sleep(backoff)
                     else:
-                        logger.error(f"Gemini model '{model}' failed with non-transient error: {e}")
+                        logger.error(f"Gemini model '{model}' failed: {e}")
                         break
 
-            logger.warning(f"Gemini model '{model}' exhausted retries. Switching to fallback candidate...")
+            logger.warning(f"Gemini model '{model}' failed. Switching to fallback candidate...")
 
         raise last_err
 
@@ -152,10 +157,12 @@ class GeminiProvider(AIProvider):
         """Generates regular text/markdown using Gemini with auto-retry and fallbacks."""
         from google.genai import types
 
+        effective_max = max(max_tokens, 2048)
         config = types.GenerateContentConfig(
             system_instruction=system_prompt,
             temperature=temperature,
-            max_output_tokens=max_tokens
+            max_output_tokens=effective_max,
+            thinking_config=types.ThinkingConfig(thinking_budget=256 if max_tokens <= 2048 else 512),
         )
 
         response, used_model = await self._call_with_retry_and_fallback(
@@ -177,6 +184,18 @@ class GeminiProvider(AIProvider):
         )
         return response.text.strip(), usage
 
+    @staticmethod
+    def _clean_json_text(raw: str) -> str:
+        text = (raw or "").strip()
+        if text.startswith("```"):
+            lines = text.splitlines()
+            if lines and lines[0].startswith("```"):
+                lines = lines[1:]
+            if lines and lines[-1].strip() == "```":
+                lines = lines[:-1]
+            text = "\n".join(lines).strip()
+        return text
+
     async def generate_structured(
         self,
         system_prompt: str,
@@ -188,30 +207,50 @@ class GeminiProvider(AIProvider):
         """Generates structured output strictly validated against response_schema with auto-retry."""
         from google.genai import types
 
-        config = types.GenerateContentConfig(
-            system_instruction=system_prompt,
-            temperature=temperature,
-            max_output_tokens=max_tokens,
-            response_mime_type="application/json",
-            response_schema=response_schema
-        )
+        # Thinking models consume thoughtsTokenCount from max_output_tokens; cap thinking and ensure safe floor
+        effective_max = max(max_tokens, 4096)
+        budget = 0 if max_tokens <= 1024 else 256
 
-        response, used_model = await self._call_with_retry_and_fallback(
-            contents=user_prompt,
-            config=config,
-            primary_model=self.model_name
-        )
+        last_parse_err = None
+        for parse_attempt in range(2):
+            cur_max = effective_max if parse_attempt == 0 else max(effective_max * 2, 8192)
+            cur_budget = budget if parse_attempt == 0 else 0
 
-        in_tokens = response.usage_metadata.prompt_token_count if response.usage_metadata else 0
-        out_tokens = response.usage_metadata.candidates_token_count if response.usage_metadata else 0
+            config = types.GenerateContentConfig(
+                system_instruction=system_prompt,
+                temperature=temperature,
+                max_output_tokens=cur_max,
+                response_mime_type="application/json",
+                response_schema=response_schema,
+                thinking_config=types.ThinkingConfig(thinking_budget=cur_budget),
+            )
 
-        parsed = response_schema.model_validate_json(response.text)
-        usage = UsageMetadata(
-            provider="gemini",
-            model=used_model,
-            operation="generate_structured",
-            input_tokens=in_tokens or 0,
-            output_tokens=out_tokens or 0,
-            estimated_cost=0.0
-        )
-        return parsed, usage
+            response, used_model = await self._call_with_retry_and_fallback(
+                contents=user_prompt,
+                config=config,
+                primary_model=self.model_name
+            )
+
+            in_tokens = response.usage_metadata.prompt_token_count if response.usage_metadata else 0
+            out_tokens = response.usage_metadata.candidates_token_count if response.usage_metadata else 0
+
+            try:
+                clean_json = self._clean_json_text(response.text)
+                parsed = response_schema.model_validate_json(clean_json)
+                usage = UsageMetadata(
+                    provider="gemini",
+                    model=used_model,
+                    operation="generate_structured",
+                    input_tokens=in_tokens or 0,
+                    output_tokens=out_tokens or 0,
+                    estimated_cost=0.0
+                )
+                return parsed, usage
+            except Exception as e:
+                last_parse_err = e
+                logger.warning(
+                    f"Structured JSON validation failed on attempt {parse_attempt + 1}/2 "
+                    f"(model={used_model}, len={len(response.text or '')}): {e}"
+                )
+
+        raise last_parse_err
