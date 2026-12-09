@@ -199,10 +199,13 @@ class GitHubDevClient:
                 logger.warning(f"Could not delete branch '{branch_name}': {e}")
                 return False
 
-    async def list_repo_files(self, prefix_filter: str = "src/", limit: int = 120) -> list[str]:
-        """Lists real file paths from the repository's base branch via GitHub Trees API."""
+    async def list_repo_files(self, prefix_filter: str = "src/", limit: int = 250) -> list[str]:
+        """Lists real code file paths from the repository's base branch via GitHub Trees API.
+        Excludes bulk data/content/deck subdirs so all UI components & pages remain visible.
+        """
         url = f"{self.api_base}/repos/{self.owner}/{self.repo}/git/trees/{self.base_branch}"
         params = {"recursive": "1"}
+        skip_substrings = ("src/content/", "src/assets/", "/word-decks/", "/token-pools/")
         async with httpx.AsyncClient(timeout=15.0) as client:
             try:
                 resp = await client.get(url, headers=self._headers(), params=params)
@@ -214,6 +217,7 @@ class GitHubDevClient:
                     item["path"]
                     for item in tree
                     if item.get("type") == "blob"
+                    and not any(s in item["path"] for s in skip_substrings)
                     and (item["path"].startswith(prefix_filter) or item["path"] in ("package.json", "astro.config.mjs"))
                 ]
                 return files[:limit]

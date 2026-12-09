@@ -192,3 +192,53 @@ async def test_gemini_structured_retries_on_truncated_json():
         # First call must apply safe floor (>=4096) so thinking models don't starve JSON output
         assert mock_call.await_args_list[0].kwargs["config"].max_output_tokens >= 4096
         assert mock_call.await_args_list[1].kwargs["config"].thinking_config.thinking_budget == 0
+
+
+@pytest.mark.asyncio
+async def test_dev_agent_uses_search_replace_and_blocks_hallucinated_paths():
+    from app.ai.agents.dev_agent import CodeFileEdit, CodeGenerationOutput, CodePatchHunk, DevSoftwareEngineerAgent
+    from app.ai.provider_interface import UsageMetadata
+
+    mock_provider = MagicMock()
+    usage = UsageMetadata(provider="gemini", model="gemini-3.5-flash", operation="generate_structured", input_tokens=10, output_tokens=10)
+    big_file = "header\n" + ("// filler line\n" * 4000) + "<input type=\"text\" />\nfooter\n"
+
+    # 1. Refuses hallucinated new path
+    mock_provider.generate_structured = AsyncMock(return_value=(
+        CodeGenerationOutput(
+            files=[CodeFileEdit(filepath="src/components/nonexistent/Fake.tsx", hunks=[CodePatchHunk(search_block="a", replace_block="b")])],
+            summary_of_changes="bad",
+        ),
+        usage,
+    ))
+    agent = DevSoftwareEngineerAgent(provider=mock_provider)
+    with pytest.raises(RuntimeError, match="hallucinated"):
+        await agent.generate_code(
+            goal="Change input",
+            target_files=["src/components/tools/DailyScroll/index.tsx"],
+            preloaded_files={"src/components/tools/DailyScroll/index.tsx": big_file},
+        )
+
+    # 2. Applies exact search-and-replace hunk onto 4000-line file without losing surrounding lines
+    mock_provider.generate_structured = AsyncMock(return_value=(
+        CodeGenerationOutput(
+            files=[
+                CodeFileEdit(
+                    filepath="src/components/tools/DailyScroll/index.tsx",
+                    hunks=[CodePatchHunk(search_block='<input type="text" />', replace_block='<textarea rows={2} />')],
+                )
+            ],
+            summary_of_changes="Converted input to textarea",
+        ),
+        usage,
+    ))
+    modified, summary, _ = await agent.generate_code(
+        goal="Use textarea",
+        target_files=["src/components/tools/DailyScroll/index.tsx"],
+        preloaded_files={"src/components/tools/DailyScroll/index.tsx": big_file},
+    )
+    updated_text = modified["src/components/tools/DailyScroll/index.tsx"]
+    assert '<textarea rows={2} />' in updated_text
+    assert 'header\n' in updated_text
+    assert 'footer\n' in updated_text
+    assert updated_text.count('// filler line') == 4000

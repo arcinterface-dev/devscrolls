@@ -1,8 +1,7 @@
 """ScrollBot Software Developer Agent.
-Performs scoped code planning, patch generation, and strictly 1-shot auto-fix
-under hard token budgets (max 10k total ceiling).
+Performs scoped code planning, targeted search-and-replace patch generation,
+and strictly 1-shot auto-fix without truncating large components.
 """
-import json
 import logging
 import re
 from pathlib import Path
@@ -11,37 +10,39 @@ from typing import Dict, List, Optional, Tuple
 from pydantic import BaseModel, Field
 
 from app.ai.factory import get_ai_provider
-from app.ai.provider_interface import AIProvider, UsageMetadata
+from app.ai.provider_interface import AIProvider
 from app.schemas.dev_task import DevTaskPlan, RiskLevel
 
 logger = logging.getLogger(__name__)
 
-# Repository root path for local inspections
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent.parent
-# Fallback check
 if not (REPO_ROOT / "src").exists() and (REPO_ROOT / "myblog" / "src").exists():
     REPO_ROOT = REPO_ROOT / "myblog"
 
-# Hard token budget constants
-MAX_PLAN_INPUT_TOKENS = 2500
-MAX_PLAN_OUTPUT_TOKENS = 2048
-MAX_CODE_INPUT_TOKENS = 6000
+MAX_PLAN_OUTPUT_TOKENS = 4096
 MAX_CODE_OUTPUT_TOKENS = 8192
-MAX_FIX_INPUT_TOKENS = 3000
 MAX_FIX_OUTPUT_TOKENS = 6144
-HARD_TASK_TOKEN_CEILING = 15000
 
 
 class PlanStructuredOutput(BaseModel):
-    target_files: List[str] = Field(description="Exact file paths to edit, e.g. ['src/components/Header.astro']")
+    target_files: List[str] = Field(description="Exact existing file paths to edit from Verified Repository Files")
     action_summary: str = Field(description="Concise 1-3 bullet points describing the change")
     diff_preview: str = Field(description="Very brief 3-8 line preview snippet of the core edit")
     risk_level: RiskLevel = Field(default="Low")
 
 
+class CodePatchHunk(BaseModel):
+    search_block: str = Field(
+        description="Exact verbatim lines copied from the existing file (include 2-3 surrounding context lines)"
+    )
+    replace_block: str = Field(
+        description="Exact replacement lines (use empty string to delete the search_block)"
+    )
+
+
 class CodeFileEdit(BaseModel):
-    filepath: str
-    updated_content: str
+    filepath: str = Field(description="Exact file path matching one of the provided files")
+    hunks: List[CodePatchHunk] = Field(default_factory=list)
 
 
 class CodeGenerationOutput(BaseModel):
@@ -50,7 +51,7 @@ class CodeGenerationOutput(BaseModel):
 
 
 class DevSoftwareEngineerAgent:
-    """Agent that plans and writes targeted code updates for the DevScrolls blog."""
+    """Agent that plans and writes targeted code patches for the DevScrolls blog."""
 
     def __init__(self, provider: Optional[AIProvider] = None):
         self.provider = provider or get_ai_provider("gemini")
@@ -66,11 +67,73 @@ class DevSoftwareEngineerAgent:
                 logger.warning(f"Could not read local file {target}: {e}")
         return None
 
-    def _truncate_code_context(self, code: str, max_chars: int = 4000) -> str:
-        """Truncates long code files to keep token costs strictly within budget."""
+    def _extract_code_context(self, code: str, query_text: str, max_chars: int = 35000) -> str:
+        """Returns full file if <= max_chars, or relevant line windows around query keywords for huge files."""
         if len(code) <= max_chars:
             return code
-        return code[:max_chars] + "\n\n/* ... [Remainder truncated for token efficiency] ... */"
+
+        lines = code.splitlines()
+        stopwords = {"the", "and", "for", "with", "that", "this", "from", "into", "want", "have", "can", "like", "instead", "some"}
+        keywords = [
+            w for w in re.findall(r"[a-zA-Z0-9_]{3,}", query_text.lower())
+            if w not in stopwords
+        ]
+
+        # Collect line ranges: always include header/types (0..80) + +/- 35 lines around matches
+        ranges: List[Tuple[int, int]] = [(0, min(len(lines), 80))]
+        for idx, line in enumerate(lines):
+            low = line.lower()
+            if any(kw in low for kw in keywords):
+                ranges.append((max(0, idx - 35), min(len(lines), idx + 45)))
+
+        # Merge overlapping ranges
+        ranges.sort()
+        merged: List[Tuple[int, int]] = []
+        for s, e in ranges:
+            if not merged or s > merged[-1][1] + 5:
+                merged.append((s, e))
+            else:
+                merged[-1] = (merged[-1][0], max(merged[-1][1], e))
+
+        chunks: List[str] = []
+        total_len = 0
+        for s, e in merged:
+            snippet = "\n".join(lines[s:e])
+            header = f"// --- Lines {s + 1}-{e} of {len(lines)} ---\n"
+            piece = header + snippet
+            if total_len + len(piece) > max_chars:
+                break
+            chunks.append(piece)
+            total_len += len(piece)
+
+        return "\n\n".join(chunks)
+
+    @staticmethod
+    def _apply_hunks(original_content: str, hunks: List[CodePatchHunk], filepath: str) -> str:
+        """Applies search-and-replace hunks cleanly against original file content."""
+        updated = original_content
+        applied = 0
+        for hunk in hunks:
+            src = hunk.search_block
+            if not src:
+                continue
+            # Normalize CRLF vs LF differences if needed
+            norm_src = src.replace("\r\n", "\n")
+            norm_updated = updated.replace("\r\n", "\n")
+            if src in updated:
+                updated = updated.replace(src, hunk.replace_block, 1)
+                applied += 1
+            elif norm_src in norm_updated:
+                norm_rep = hunk.replace_block.replace("\r\n", "\n")
+                updated = norm_updated.replace(norm_src, norm_rep, 1)
+                applied += 1
+            else:
+                raise RuntimeError(
+                    f"Patch search_block did not match any lines in '{filepath}':\n{src[:200]}"
+                )
+        if applied == 0:
+            raise RuntimeError(f"No valid search-and-replace hunks were applied for '{filepath}'.")
+        return updated
 
     async def generate_plan(
         self,
@@ -82,38 +145,35 @@ class DevSoftwareEngineerAgent:
         repo_files: Optional[List[str]] = None,
         extra_prompt: Optional[str] = None,
     ) -> Tuple[DevTaskPlan, int]:
-        """Generates a scoped implementation plan for the given goal."""
+        """Generates a scoped implementation plan grounded in real repository file paths."""
         file_list_str = (
-            "\n".join(f"- {p}" for p in repo_files[:90])
+            "\n".join(f"- {p}" for p in repo_files[:200])
             if repo_files
             else (
                 "- src/components/Header.astro\n- src/components/Footer.astro\n"
-                "- src/components/NewsletterForm.astro\n- src/components/Card.astro\n"
-                "- src/components/ThemeToggle.astro\n- src/components/arcade/ArcadeHub.tsx\n"
-                "- src/layouts/BaseLayout.astro\n- src/layouts/ArticleLayout.astro\n"
-                "- src/layouts/ToolLayout.astro\n- src/styles/global.css"
+                "- src/components/tools/DailyScroll/index.tsx\n- src/pages/tools/daily-scroll.astro\n"
+                "- src/layouts/BaseLayout.astro\n- src/layouts/ToolLayout.astro"
             )
         )
 
         system_prompt = (
             "You are a Senior Full-Stack & Astro Architect for the DevScrolls engineering blog. "
-            "DevScrolls is built with Astro 7, React 19, Tailwind CSS, and TypeScript. "
-            "Analyze the user's task and identify the MINIMAL exact set of existing files (1 or 2 at most) to touch. "
-            "Keep the action summary concise and risk assessment realistic.\n\n"
+            "DevScrolls is built with Astro 7, React 19, and TypeScript with CSS Modules. "
+            "Analyze the user's task and pick ONLY existing file paths from the Verified Repository Files list below "
+            "(note: Astro pages in src/pages/ wrap React components in src/components/tools/...; target the actual implementation component). "
+            "Do NOT invent new directories or guess filenames not present in the list.\n\n"
             f"Verified Repository Files:\n{file_list_str}"
         )
 
         guidance_block = (
             f"\n\n<author_guidance>\n{extra_prompt.strip()}\n</author_guidance>\n"
-            "Incorporate this explicit author guidance carefully without violating site architecture."
             if extra_prompt and extra_prompt.strip()
             else ""
         )
 
         user_prompt = (
             f"Goal: {goal}{guidance_block}\n\n"
-            "Identify the exact existing file path(s) from the verified list and outline the precise changes needed. "
-            "Do NOT invent imaginary files or rewrite unrelated files."
+            "Select the exact 1-2 existing file path(s) from Verified Repository Files and summarize the changes."
         )
 
         structured, usage = await self.provider.generate_structured(
@@ -147,10 +207,11 @@ class DevSoftwareEngineerAgent:
         preloaded_files: Optional[Dict[str, str]] = None,
         extra_prompt: Optional[str] = None,
     ) -> Tuple[Dict[str, str], str, int]:
-        """Produces updated complete file contents for each target file.
-        Returns: (modified_files_dict, summary, tokens_used).
-        """
-        file_contexts = {}
+        """Generates targeted search-and-replace hunks and applies them safely to fetched existing files."""
+        full_originals: Dict[str, str] = {}
+        file_contexts: Dict[str, str] = {}
+        query_hint = f"{goal} {extra_prompt or ''}"
+
         for fpath in target_files:
             content = (preloaded_files or {}).get(fpath) or self._read_local_file(fpath)
             if not content and remote_file_fetcher:
@@ -158,24 +219,26 @@ class DevSoftwareEngineerAgent:
                 if fetched:
                     content = fetched[0]
             if content:
-                file_contexts[fpath] = self._truncate_code_context(content, max_chars=8000)
+                full_originals[fpath] = content
+                file_contexts[fpath] = self._extract_code_context(content, query_hint, max_chars=35000)
 
-        if not file_contexts:
+        if not full_originals:
             raise RuntimeError(
-                f"Could not fetch content for any target file: {target_files}. "
-                "Verify target file paths or provide exact file paths via extra guidance."
+                f"Could not fetch existing content for target_files: {target_files}. "
+                "Add guidance specifying exact paths from the repository."
             )
 
         system_prompt = (
             "You are a Senior Astro and TypeScript Engineer. "
-            "You write production-ready, clean, error-free Astro, React, and CSS code. "
-            "Modify the provided file(s) to fulfill the user's goal. "
-            "Output the COMPLETE file content for each modified file so it can be committed directly. "
-            "Never use placeholder comments like '// rest of code stays the same'."
+            "You will modify ONLY the provided existing file(s) using exact search-and-replace hunks. "
+            "RULES:\n"
+            "1. Every `filepath` MUST match one of the provided files verbatim. NEVER invent new files.\n"
+            "2. Every `search_block` MUST be copied verbatim from the provided code context with 2-3 surrounding lines.\n"
+            "3. Only replace the exact sections required for the goal; keep all surrounding logic untouched."
         )
 
         context_str = "\n\n".join(
-            [f"--- FILE: {p} ---\n{c}" for p, c in file_contexts.items()]
+            [f"=== FILE: {p} ===\n{c}" for p, c in file_contexts.items()]
         )
 
         guidance_block = (
@@ -186,8 +249,8 @@ class DevSoftwareEngineerAgent:
 
         user_prompt = (
             f"Goal: {goal}{guidance_block}\n\n"
-            f"Existing Code Context:\n{context_str}\n\n"
-            "Return the full updated content for each file that needs changes."
+            f"Existing File Contents:\n{context_str}\n\n"
+            "Return targeted search-and-replace hunks for the existing file(s)."
         )
 
         try:
@@ -199,14 +262,28 @@ class DevSoftwareEngineerAgent:
                 max_tokens=MAX_CODE_OUTPUT_TOKENS,
             )
             tokens_used = usage.input_tokens + usage.output_tokens
-            modified_files = {item.filepath: item.updated_content for item in structured.files if item.updated_content.strip()}
+
+            modified_files: Dict[str, str] = {}
+            for item in structured.files:
+                matched_key = next(
+                    (k for k in full_originals if k.lstrip("/\\") == item.filepath.lstrip("/\\")),
+                    None,
+                )
+                if not matched_key:
+                    raise RuntimeError(
+                        f"Refused to write unapproved/hallucinated file path '{item.filepath}'. "
+                        f"Allowed target files: {list(full_originals.keys())}"
+                    )
+                modified_files[matched_key] = self._apply_hunks(
+                    full_originals[matched_key], item.hunks, matched_key
+                )
+
             if not modified_files:
-                raise RuntimeError("Model returned an empty patch with no file modifications.")
-            summary = structured.summary_of_changes
-            return modified_files, summary, tokens_used
+                raise RuntimeError("Model returned zero file edits.")
+            return modified_files, structured.summary_of_changes, tokens_used
         except Exception as e:
             logger.error(f"Code generation error: {e}")
-            raise RuntimeError(f"Failed to generate code patch: {e}")
+            raise RuntimeError(f"Failed to generate/apply code patch: {e}")
 
     async def run_one_shot_autofix(
         self,
@@ -215,42 +292,33 @@ class DevSoftwareEngineerAgent:
         buggy_code: str,
         error_log: str,
     ) -> Tuple[Optional[str], int]:
-        """Strictly 1-shot auto-fix attempt.
-        Takes ONLY the last 20 lines of compiler errors and the buggy code.
-        Returns (fixed_code, tokens_used).
-        """
-        # Truncate error log to last 20 lines to protect token budget
+        """Strictly 1-shot auto-fix attempt using search-and-replace hunks or full output."""
         error_lines = error_log.strip().splitlines()
-        tail_errors = "\n".join(error_lines[-20:])
+        tail_errors = "\n".join(error_lines[-25:])
 
         system_prompt = (
             "You are an Astro and TypeScript build fixer. "
-            "An Astro build or TypeScript check failed. "
-            "Given the compiler error and the buggy file, fix the exact error. "
-            "Return ONLY the complete fixed file content inside a markdown code block."
+            "Given the compiler error and buggy file excerpt, fix ONLY the exact error using targeted search-and-replace hunks."
         )
 
         user_prompt = (
             f"Goal: {goal}\n"
             f"File: {filepath}\n\n"
             f"Compiler Error:\n```\n{tail_errors}\n```\n\n"
-            f"Buggy Code:\n```\n{self._truncate_code_context(buggy_code, max_chars=3500)}\n```\n\n"
-            "Output the complete corrected file."
+            f"Relevant File Context:\n```\n{self._extract_code_context(buggy_code, tail_errors, max_chars=25000)}\n```"
         )
 
         try:
-            raw_text, usage = await self.provider.generate_text(
+            structured, usage = await self.provider.generate_structured(
                 system_prompt=system_prompt,
                 user_prompt=user_prompt,
+                response_schema=CodeFileEdit,
                 temperature=0.1,
                 max_tokens=MAX_FIX_OUTPUT_TOKENS,
             )
             tokens_used = usage.input_tokens + usage.output_tokens
-
-            # Extract code block if present
-            code_match = re.search(r"```(?:astro|typescript|tsx|jsx|css|html)?\n(.*?)```", raw_text, re.DOTALL)
-            fixed_code = code_match.group(1).strip() if code_match else raw_text.strip()
-            return fixed_code, tokens_used
+            fixed = self._apply_hunks(buggy_code, structured.hunks, filepath)
+            return fixed, tokens_used
         except Exception as e:
             logger.error(f"Auto-fix failed: {e}")
             return None, 500

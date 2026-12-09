@@ -3,7 +3,6 @@ import styles from './DailyScroll.module.css';
 
 // Types
 type Priority = 'none' | 'low' | 'medium' | 'high';
-type TimeBlock = 'morning' | 'afternoon' | 'evening';
 interface Task {
   id: string;
   text: string;
@@ -12,17 +11,9 @@ interface Task {
   tags: string[];
   createdAt: number;
   migrated?: boolean;
-  timeBlock?: TimeBlock;
   blocked?: boolean;
 }
 type DailyScrollData = Record<string, Task[]>;
-
-const TIME_BLOCKS: { key: TimeBlock | 'anytime'; label: string; icon: string }[] = [
-  { key: 'morning', label: 'Morning', icon: '☀️' },
-  { key: 'afternoon', label: 'Afternoon', icon: '🌤️' },
-  { key: 'evening', label: 'Evening', icon: '🌙' },
-  { key: 'anytime', label: 'Anytime', icon: '🕐' },
-];
 
 // Helpers
 function getLocalDateStr(d = new Date()) {
@@ -55,8 +46,7 @@ export default function DailyScroll() {
   // Drag and drop state
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [touchOverId, setTouchOverId] = useState<string | null>(null);
-  const [touchOverTimeBlock, setTouchOverTimeBlock] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   // Undo action state (for both delete and defer)
   const [undoAction, setUndoAction] = useState<{ message: string; undo: () => void } | null>(null);
@@ -83,8 +73,6 @@ export default function DailyScroll() {
   const lastSelectedMultiIdRef = useRef<string | null>(null);
   const selectedMultiIdsRef = useRef<Set<string>>(new Set());
   selectedMultiIdsRef.current = selectedMultiIds;
-  const [showBatchTimeBlockDropdown, setShowBatchTimeBlockDropdown] = useState(false);
-  const batchTimeBlockDropdownRef = useRef<HTMLDivElement>(null);
 
   // Data Portability & Settings Modal
   const [showSettingsModal, setShowSettingsModal] = useState(false);
@@ -119,7 +107,6 @@ export default function DailyScroll() {
   const toggleTaskRef = useRef<(id: string) => void>(() => {});
   const deleteTaskRef = useRef<(id: string) => void>(() => {});
   const deferTaskRef = useRef<(id: string) => void>(() => {});
-  const setTaskTimeBlockRef = useRef<(id: string, block?: TimeBlock) => void>(() => {});
   const moveTaskRelativeRef = useRef<(taskId: string, direction: -1 | 1) => void>(() => {});
 
   // Track where mousedown started to prevent text-selection drag from closing modals
@@ -190,7 +177,6 @@ export default function DailyScroll() {
 
       // Escape when not in input: close modal, clear selection
       if (e.key === 'Escape') {
-        setShowBatchTimeBlockDropdown(false);
         if (selectedMultiIdsRef.current.size > 0) {
           setSelectedMultiIds(new Set());
           return;
@@ -379,21 +365,6 @@ export default function DailyScroll() {
         return;
       }
 
-      // t: Cycle time block (anytime -> morning -> afternoon -> evening -> anytime)
-      if (e.key.toLowerCase() === 't' && !currentTask.completed) {
-        e.preventDefault();
-        const cycleOrder: (TimeBlock | undefined)[] = ['morning', 'afternoon', 'evening', undefined];
-        const currentBlock = currentTask.timeBlock;
-        let nextBlockIdx = 0;
-        if (currentBlock === 'morning') nextBlockIdx = 1;
-        else if (currentBlock === 'afternoon') nextBlockIdx = 2;
-        else if (currentBlock === 'evening') nextBlockIdx = 3;
-        else nextBlockIdx = 0;
-        const nextBlock = cycleOrder[nextBlockIdx];
-        setTaskTimeBlockRef.current(currentSelectedId, nextBlock);
-        return;
-      }
-
       // p: Start or toggle focus timer on selected task
       if (e.key.toLowerCase() === 'p' && !currentTask.completed) {
         e.preventDefault();
@@ -477,32 +448,10 @@ export default function DailyScroll() {
   const pendingTasks = filteredTasks.filter(t => !t.completed);
   const completedTasks = filteredTasks.filter(t => t.completed);
 
-  // Group pending tasks by time block
-  const groupedPending: Record<string, Task[]> = {
-    morning: [],
-    afternoon: [],
-    evening: [],
-    anytime: [],
-  };
-  pendingTasks.forEach(t => {
-    const block = t.timeBlock || 'anytime';
-    groupedPending[block].push(t);
-  });
-  const activeBlockKeys = Object.keys(groupedPending).filter(k => groupedPending[k].length > 0);
-  const hasAnyTimeBlocks = pendingTasks.some(t => t.timeBlock);
-
   // Ordered list of visible tasks currently rendered
   const visibleTasks = useMemo(() => {
-    if (hasAnyTimeBlocks) {
-      const list: Task[] = [];
-      activeBlockKeys.forEach(k => {
-        list.push(...groupedPending[k]);
-      });
-      list.push(...completedTasks);
-      return list;
-    }
     return [...pendingTasks, ...completedTasks];
-  }, [hasAnyTimeBlocks, activeBlockKeys, groupedPending, pendingTasks, completedTasks]);
+  }, [pendingTasks, completedTasks]);
   visibleTasksRef.current = visibleTasks;
 
   // Clear selection if selected task is no longer in visible list
@@ -554,9 +503,8 @@ export default function DailyScroll() {
   }
 
   // Parsers
-  const parseTaskInput = (input: string): { text: string, tags: string[], priority: Priority, timeBlock?: TimeBlock, blocked?: boolean } => {
+  const parseTaskInput = (input: string): { text: string, tags: string[], priority: Priority, blocked?: boolean } => {
     let priority: Priority = 'none';
-    let timeBlock: TimeBlock | undefined;
     let blocked = false;
     let text = input;
 
@@ -576,12 +524,6 @@ export default function DailyScroll() {
       priority = foundPriorities[foundPriorities.length - 1];
     }
 
-    // Parse time blocks: @morning, @afternoon, @evening
-    text = text.replace(/(?:^|\s)@(morning|afternoon|evening)\b/gi, (_, block) => {
-      timeBlock = block.toLowerCase() as TimeBlock;
-      return ' ';
-    });
-
     const tags: string[] = [];
     const tagMatches = text.match(/#[\w-]+/g);
     if (tagMatches) {
@@ -597,14 +539,23 @@ export default function DailyScroll() {
       text = text.replace(/#[\w-]+/g, '');
     }
 
-    return { text: text.trim().replace(/\s+/g, ' '), tags, priority, timeBlock, blocked };
+    // Preserve multi-line formatting while normalizing inline spaces per line
+    const normalizedLines = text
+      .replace(/\r\n/g, '\n')
+      .split('\n')
+      .map(line => line.replace(/[ \t]+/g, ' ').trim())
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+
+    return { text: normalizedLines, tags, priority, blocked };
   };
 
-  const addTask = (e: React.FormEvent) => {
-    e.preventDefault();
+  const addTask = (e?: React.FormEvent) => {
+    e?.preventDefault();
     if (!inputValue.trim()) return;
 
-    const { text, tags, priority, timeBlock, blocked } = parseTaskInput(inputValue);
+    const { text, tags, priority, blocked } = parseTaskInput(inputValue);
 
     const newTask: Task = {
       id: crypto.randomUUID(),
@@ -613,7 +564,6 @@ export default function DailyScroll() {
       priority,
       tags,
       createdAt: Date.now(),
-      ...(timeBlock && { timeBlock }),
       ...(blocked && { blocked: true })
     };
 
@@ -738,18 +688,6 @@ export default function DailyScroll() {
     }
   };
 
-  // Close batch time block dropdown on click outside
-  useEffect(() => {
-    if (!showBatchTimeBlockDropdown) return;
-    const handleClick = (e: MouseEvent) => {
-      if (batchTimeBlockDropdownRef.current && !batchTimeBlockDropdownRef.current.contains(e.target as Node)) {
-        setShowBatchTimeBlockDropdown(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, [showBatchTimeBlockDropdown]);
-
   // Group / Batch operations
   const handleToggleMultiSelect = (taskId: string, e?: React.MouseEvent) => {
     const isShift = e?.shiftKey;
@@ -850,18 +788,6 @@ export default function DailyScroll() {
     setSelectedMultiIds(new Set());
   };
 
-  const handleBatchSetTimeBlock = (block?: TimeBlock) => {
-    if (selectedMultiIds.size === 0) return;
-    setData(prev => ({
-      ...prev,
-      [currentDateStr]: (prev[currentDateStr] || []).map(t =>
-        selectedMultiIds.has(t.id) ? { ...t, timeBlock: block } : t
-      )
-    }));
-    setShowBatchTimeBlockDropdown(false);
-    setSelectedMultiIds(new Set());
-  };
-
   const handleBatchDelete = () => {
     if (selectedMultiIds.size === 0) return;
     const currentTasks = data[currentDateStr] || [];
@@ -911,7 +837,7 @@ export default function DailyScroll() {
   };
 
   const editTaskText = (id: string, newText: string) => {
-    const { text, tags, priority, timeBlock, blocked } = parseTaskInput(newText);
+    const { text, tags, priority, blocked } = parseTaskInput(newText);
     setData(prev => ({
       ...prev,
       [currentDateStr]: prev[currentDateStr].map(t => 
@@ -920,18 +846,8 @@ export default function DailyScroll() {
           text, 
           priority, 
           tags, 
-          timeBlock: timeBlock || t.timeBlock,
           blocked: blocked || (newText.includes('!blocked') ? true : t.blocked)
         } : t
-      )
-    }));
-  };
-
-  const setTaskTimeBlock = (id: string, block: TimeBlock | undefined) => {
-    setData(prev => ({
-      ...prev,
-      [currentDateStr]: prev[currentDateStr].map(t =>
-        t.id === id ? { ...t, timeBlock: block } : t
       )
     }));
   };
@@ -961,11 +877,7 @@ export default function DailyScroll() {
 
     if (targetIndex === -1) return;
 
-    const targetTask = dayTasks[targetIndex];
     const [removed] = dayTasks.splice(currentIndex, 1);
-    if (targetTask.timeBlock) {
-      removed.timeBlock = targetTask.timeBlock;
-    }
     dayTasks.splice(targetIndex, 0, removed);
 
     setData(prev => ({
@@ -984,7 +896,6 @@ export default function DailyScroll() {
   toggleTaskRef.current = toggleTask;
   deleteTaskRef.current = deleteTask;
   deferTaskRef.current = deferTask;
-  setTaskTimeBlockRef.current = setTaskTimeBlock;
   moveTaskRelativeRef.current = moveTaskRelative;
 
   // Focus Timer Audio Chime (Web Audio API - no external files)
@@ -1097,7 +1008,6 @@ export default function DailyScroll() {
   const handleDragEnd = () => {
     setDraggedId(null);
     setTouchOverId(null);
-    setTouchOverTimeBlock(null);
   };
   const handleDrop = (e: React.DragEvent, targetId: string, isCompletedList: boolean) => {
     e.preventDefault();
@@ -1122,11 +1032,7 @@ export default function DailyScroll() {
       return;
     }
 
-    const targetTask = dayTasks[targetIdx];
     const [removed] = dayTasks.splice(draggedIdx, 1);
-    if (targetTask.timeBlock) {
-      removed.timeBlock = targetTask.timeBlock;
-    }
     dayTasks.splice(targetIdx, 0, removed);
     
     setData(prev => ({
@@ -1155,17 +1061,6 @@ export default function DailyScroll() {
       const targetId = taskEl.getAttribute('data-task-id');
       if (targetId && targetId !== draggedId) {
         setTouchOverId(targetId);
-        setTouchOverTimeBlock(null);
-        return;
-      }
-    }
-
-    const blockEl = el.closest('[data-timeblock-key]') as HTMLElement | null;
-    if (blockEl) {
-      const blockKey = blockEl.getAttribute('data-timeblock-key');
-      if (blockKey) {
-        setTouchOverTimeBlock(blockKey);
-        setTouchOverId(null);
         return;
       }
     }
@@ -1180,11 +1075,7 @@ export default function DailyScroll() {
       const targetIdx = dayTasks.findIndex(t => t.id === touchOverId);
 
       if (sourceIdx !== -1 && targetIdx !== -1) {
-        const targetTask = dayTasks[targetIdx];
         const [removed] = dayTasks.splice(sourceIdx, 1);
-        if (targetTask.timeBlock) {
-          removed.timeBlock = targetTask.timeBlock;
-        }
         dayTasks.splice(targetIdx, 0, removed);
 
         setData(prev => ({
@@ -1196,16 +1087,10 @@ export default function DailyScroll() {
           navigator.vibrate(25);
         }
       }
-    } else if (touchOverTimeBlock) {
-      setTaskTimeBlock(draggedId, touchOverTimeBlock === 'anytime' ? undefined : touchOverTimeBlock as TimeBlock);
-      if (typeof navigator !== 'undefined' && navigator.vibrate) {
-        navigator.vibrate(25);
-      }
     }
 
     setDraggedId(null);
     setTouchOverId(null);
-    setTouchOverTimeBlock(null);
   };
 
   // Standup Generator 2.0 logic
@@ -1825,24 +1710,39 @@ export default function DailyScroll() {
               <form onSubmit={addTask} className={styles.inputForm}>
                 <div className={styles.inputWrapper}>
                   <span className={styles.inputPromptIcon}>›</span>
-                  <input
+                  <textarea
                     autoFocus
                     ref={inputRef}
-                    type="text"
+                    rows={2}
                     className={styles.taskInputPalette}
-                    placeholder={currentDateStr === tomorrowStr ? "Plan tomorrow... (Press 'N')" : "Add a task... (Press 'N')"}
+                    placeholder={currentDateStr === tomorrowStr ? "Plan tomorrow with details... (Shift+Enter for new line, Enter to add)" : "Add a multi-line task with details... (Shift+Enter for new line, Enter to add)"}
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        addTask();
+                      }
+                    }}
                   />
                   {inputValue && (
-                    <button 
-                      type="button" 
-                      className={styles.inputClearBtn} 
-                      onClick={() => setInputValue('')} 
-                      title="Clear text"
-                    >
-                      ✕
-                    </button>
+                    <div className={styles.inputInlineActions}>
+                      <button
+                        type="submit"
+                        className={styles.inputSubmitBtn}
+                        title="Add Task (Enter)"
+                      >
+                        Add ↵
+                      </button>
+                      <button 
+                        type="button" 
+                        className={styles.inputClearBtn} 
+                        onClick={() => setInputValue('')} 
+                        title="Clear text"
+                      >
+                        ✕
+                      </button>
+                    </div>
                   )}
                 </div>
               </form>
@@ -1979,14 +1879,6 @@ export default function DailyScroll() {
                   </button>
                   <button 
                     type="button" 
-                    className={`${styles.syntaxChip} ${styles.syntaxChipTime}`} 
-                    onClick={() => appendSyntax('@morning')}
-                    title="Click to add @morning time block"
-                  >
-                    <code>@morning</code>
-                  </button>
-                  <button 
-                    type="button" 
                     className={`${styles.syntaxChip} ${styles.syntaxChipTag}`} 
                     onClick={() => appendSyntax('#dev')}
                     title="Click to add #tag label"
@@ -2047,69 +1939,7 @@ export default function DailyScroll() {
             </div>
           ) : (
             <>
-              {hasAnyTimeBlocks ? (
-                // Grouped by time block
-                activeBlockKeys.map(blockKey => {
-                  const blockInfo = TIME_BLOCKS.find(b => b.key === blockKey)!;
-                  const blockTasks = groupedPending[blockKey];
-                  return (
-                    <div 
-                      key={blockKey} 
-                      data-timeblock-key={blockKey}
-                      className={`${styles.timeBlockSection} ${touchOverTimeBlock === blockKey ? styles.timeBlockDropTarget : ''}`}
-                      onDragOver={(e) => e.preventDefault()}
-                      onDrop={(e) => {
-                        e.preventDefault();
-                        if (draggedId) {
-                          setTaskTimeBlock(draggedId, blockKey === 'anytime' ? undefined : blockKey as TimeBlock);
-                          setDraggedId(null);
-                        }
-                      }}
-                    >
-                      <div className={styles.timeBlockHeader}>
-                        <div className={styles.timeBlockHeaderLeft}>
-                          <span className={styles.timeBlockIcon}>{blockInfo.icon}</span>
-                          <span className={styles.timeBlockLabel}>{blockInfo.label}</span>
-                        </div>
-                        <span className={styles.timeBlockCount}>{blockTasks.length} {blockTasks.length === 1 ? 'task' : 'tasks'}</span>
-                      </div>
-                      <div className={styles.timeBlockTaskList}>
-                        {blockTasks.map((task) => (
-                          <TaskItemComponent 
-                            key={task.id} 
-                            task={task} 
-                            currentDateStr={currentDateStr}
-                            todayStr={todayStr}
-                            toggleTask={toggleTask} 
-                            deleteTask={deleteTask} 
-                            deferTask={deferTask}
-                            editTaskText={editTaskText}
-                            setTaskTimeBlock={setTaskTimeBlock}
-                            onDragStart={handleDragStart}
-                            onDragEnd={handleDragEnd}
-                            onDrop={(e: any) => handleDrop(e, task.id, false)}
-                            isSelected={selectedTaskId === task.id}
-                            isMultiSelected={selectedMultiIds.has(task.id)}
-                            onSelect={() => setSelectedTaskId(task.id)}
-                            onToggleMultiSelect={handleToggleMultiSelect}
-                            editingTaskId={editingTaskId}
-                            setEditingTaskId={setEditingTaskId}
-                            onStartFocus={startFocusSession}
-                            isFocused={focusSession?.taskId === task.id}
-                            onTouchStartDrag={() => handleTouchStartDrag(task.id)}
-                            onTouchMoveDrag={handleTouchMoveDrag}
-                            onTouchEndDrag={handleTouchEndDrag}
-                            isTouchOver={touchOverId === task.id}
-                            isDragging={draggedId === task.id}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })
-              ) : (
-                // Flat list (no time blocks assigned)
-                pendingTasks.map((task) => (
+              {pendingTasks.map((task) => (
                   <TaskItemComponent 
                     key={task.id} 
                     task={task} 
@@ -2119,7 +1949,6 @@ export default function DailyScroll() {
                     deleteTask={deleteTask} 
                     deferTask={deferTask}
                     editTaskText={editTaskText}
-                    setTaskTimeBlock={setTaskTimeBlock}
                     onDragStart={handleDragStart}
                     onDragEnd={handleDragEnd}
                     onDrop={(e: any) => handleDrop(e, task.id, false)}
@@ -2137,8 +1966,7 @@ export default function DailyScroll() {
                     isTouchOver={touchOverId === task.id}
                     isDragging={draggedId === task.id}
                   />
-                ))
-              )}
+              ))}
 
               {completedTasks.length > 0 && (
                 <div className={styles.completedSection}>
@@ -2157,7 +1985,6 @@ export default function DailyScroll() {
                         deleteTask={deleteTask} 
                         deferTask={deferTask}
                         editTaskText={editTaskText}
-                        setTaskTimeBlock={setTaskTimeBlock}
                         onDragStart={handleDragStart}
                         onDragEnd={handleDragEnd}
                         onDrop={(e: any) => handleDrop(e, task.id, true)}
@@ -2231,39 +2058,6 @@ export default function DailyScroll() {
             </svg>
             <span>{currentDateStr < todayStr ? "Move to Today" : "Defer"}</span>
           </button>
-
-          {/* Time Block Dropdown Menu */}
-          <div className={styles.batchTimeBlockWrapper} ref={batchTimeBlockDropdownRef}>
-            <button 
-              type="button"
-              className={`${styles.batchActionBtn} ${showBatchTimeBlockDropdown ? styles.batchActionBtnActive : ''}`}
-              onClick={() => setShowBatchTimeBlockDropdown(prev => !prev)}
-              title="Move selected tasks to a time block"
-            >
-              <span>🕐</span>
-              <span>Time Block</span>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M6 9l6 6 6-6"/>
-              </svg>
-            </button>
-
-            {showBatchTimeBlockDropdown && (
-              <div className={styles.batchTimeBlockMenu}>
-                <button type="button" onClick={() => handleBatchSetTimeBlock('morning')} className={styles.batchTimeBlockOption}>
-                  <span>☀️</span> Move to Morning
-                </button>
-                <button type="button" onClick={() => handleBatchSetTimeBlock('afternoon')} className={styles.batchTimeBlockOption}>
-                  <span>🌤️</span> Move to Afternoon
-                </button>
-                <button type="button" onClick={() => handleBatchSetTimeBlock('evening')} className={styles.batchTimeBlockOption}>
-                  <span>🌙</span> Move to Evening
-                </button>
-                <button type="button" onClick={() => handleBatchSetTimeBlock(undefined)} className={styles.batchTimeBlockOption}>
-                  <span>🕐</span> Move to Anytime
-                </button>
-              </div>
-            )}
-          </div>
 
           <button 
             type="button"
@@ -2353,10 +2147,6 @@ export default function DailyScroll() {
                 <div className={styles.shortcutRow}>
                   <span className={styles.shortcutDesc}>Edit task text</span>
                   <div className={styles.shortcutKeys}><kbd>E</kbd></div>
-                </div>
-                <div className={styles.shortcutRow}>
-                  <span className={styles.shortcutDesc}>Cycle time block</span>
-                  <div className={styles.shortcutKeys}><kbd>T</kbd></div>
                 </div>
                 <div className={styles.shortcutRow}>
                   <span className={styles.shortcutDesc}>Start/Toggle Focus sprint</span>
@@ -2745,7 +2535,6 @@ function TaskItemComponent({
   deleteTask, 
   deferTask, 
   editTaskText, 
-  setTaskTimeBlock, 
   onDragStart, 
   onDragEnd,
   onDrop,
@@ -2765,8 +2554,6 @@ function TaskItemComponent({
 }: any) {
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState("");
-  const [showTimeBlockPopover, setShowTimeBlockPopover] = useState(false);
-  const popoverRef = useRef<HTMLDivElement>(null);
 
   // Sync with global editingTaskId (triggered via hotkey 'e')
   useEffect(() => {
@@ -2775,24 +2562,11 @@ function TaskItemComponent({
     }
   }, [editingTaskId, task.id]);
 
-  // Close popover on outside click
-  useEffect(() => {
-    if (!showTimeBlockPopover) return;
-    const handleClick = (e: MouseEvent) => {
-      if (popoverRef.current && !popoverRef.current.contains(e.target as Node)) {
-        setShowTimeBlockPopover(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, [showTimeBlockPopover]);
-
   const startEditing = () => {
     let rawText = task.text;
     if (task.blocked) rawText += ` !blocked`;
     if (task.priority !== 'none') rawText += ` !${task.priority}`;
     if (task.tags && task.tags.length > 0) rawText += ` ${task.tags.map((t: string) => `#${t}`).join(' ')}`;
-    if (task.timeBlock) rawText += ` @${task.timeBlock}`;
     setEditText(rawText);
     setIsEditing(true);
   };
@@ -2812,7 +2586,8 @@ function TaskItemComponent({
   const priorityColor = task.priority === 'high' ? 'var(--color-error, #ef4444)' : task.priority === 'medium' ? 'var(--color-warning, #eab308)' : 'var(--color-success, #22c55e)';
 
   const handleEditSubmit = (e: any) => {
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
       finishEditing();
     }
     if (e.key === 'Escape') {
@@ -2830,18 +2605,16 @@ function TaskItemComponent({
     });
   };
 
-  const currentBlockInfo = TIME_BLOCKS.find(b => b.key === (task.timeBlock || 'anytime'))!;
-
   const hasMeta = task.blocked || task.migrated || isFocused || (task.tags && task.tags.length > 0);
 
   return (
     <div 
       id={`task-${task.id}`}
       data-task-id={task.id}
-      className={`${styles.taskItem} ${task.completed ? styles.completedTask : ''} ${showTimeBlockPopover ? styles.taskItemHasPopover : ''} ${isSelected ? styles.taskItemSelected : ''} ${isMultiSelected ? styles.taskItemMultiSelected : ''} ${task.blocked && !task.completed ? styles.taskItemBlocked : ''} ${isFocused ? styles.taskItemInFocus : ''} ${isDragging ? styles.taskItemDragging : ''} ${isTouchOver ? styles.taskItemDropTarget : ''}`}
+      className={`${styles.taskItem} ${task.completed ? styles.completedTask : ''} ${isSelected ? styles.taskItemSelected : ''} ${isMultiSelected ? styles.taskItemMultiSelected : ''} ${task.blocked && !task.completed ? styles.taskItemBlocked : ''} ${isFocused ? styles.taskItemInFocus : ''} ${isDragging ? styles.taskItemDragging : ''} ${isTouchOver ? styles.taskItemDropTarget : ''}`}
       onClick={(e) => {
         const target = e.target as HTMLElement;
-        if (!target.closest('button') && !target.closest('input')) {
+        if (!target.closest('button') && !target.closest('input') && !target.closest('textarea')) {
           onSelect?.();
         }
       }}
@@ -2903,34 +2676,6 @@ function TaskItemComponent({
       {task.priority !== 'none' && (
         <span className={styles.priorityDotInline} style={{ backgroundColor: priorityColor }} title={`Priority: ${task.priority}`} />
       )}
-
-      {/* Time Block Pill with Popover */}
-      <div className={styles.timeBlockPillWrapper} ref={popoverRef}>
-        <button 
-          className={`${styles.timeBlockPill} ${task.timeBlock ? styles.timeBlockPillActive : ''}`}
-          onClick={(e) => { e.stopPropagation(); setShowTimeBlockPopover(!showTimeBlockPopover); }}
-          title={`Time: ${currentBlockInfo.label}`}
-        >
-          {task.timeBlock ? currentBlockInfo.icon : '🕐'}
-        </button>
-        {showTimeBlockPopover && (
-          <div className={styles.timeBlockPopover}>
-            {TIME_BLOCKS.map(block => (
-              <button
-                key={block.key}
-                className={`${styles.timeBlockOption} ${(task.timeBlock || 'anytime') === block.key ? styles.timeBlockOptionActive : ''}`}
-                onClick={() => {
-                  setTaskTimeBlock(task.id, block.key === 'anytime' ? undefined : block.key);
-                  setShowTimeBlockPopover(false);
-                }}
-              >
-                <span>{block.icon}</span>
-                <span>{block.label}</span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
       
       <div 
         className={styles.taskContent} 
@@ -2940,9 +2685,9 @@ function TaskItemComponent({
         }}
       >
         {isEditing ? (
-          <input 
+          <textarea 
             autoFocus
-            type="text" 
+            rows={2}
             className={styles.editInput}
             value={editText}
             draggable={false}

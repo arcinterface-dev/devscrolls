@@ -194,7 +194,7 @@
   /* Mobile Action Row: Input full-width + compact search toggle */
   .actionRow {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
     width: 100%;
   }
@@ -213,8 +213,7 @@
     width: 100%;
     min-width: 0;
     font-size: 14px;
-    padding-left: 30px;
-    padding-right: 32px;
+    padding: 10px 84px 10px 30px;
   }
 
   .searchWrapper {
@@ -1019,7 +1018,7 @@
 /* Action Row: Task Input + Search Input Side-by-Side */
 .actionRow {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   width: 100%;
 }
@@ -1033,13 +1032,14 @@
 .inputWrapper {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   width: 100%;
 }
 
 .inputPromptIcon {
   position: absolute;
   left: 12px;
+  top: 12px;
   font-size: 18px;
   font-weight: 700;
   color: var(--accent-brand);
@@ -1049,17 +1049,19 @@
 
 .taskInputPalette {
   width: 100%;
-  height: 42px;
-  padding: 0 34px 0 32px;
+  min-height: 58px;
+  padding: 10px 88px 10px 32px;
   font-size: 14px;
   font-weight: 500;
+  line-height: 1.45;
   background: var(--surface-sunken);
   border: 1px solid var(--border-default);
   border-radius: 9px;
   color: var(--text-primary);
   font-family: var(--font-sans);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-  transition: all 0.15s ease;
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .taskInputPalette:focus {
@@ -1074,9 +1076,32 @@
   font-size: 13.5px;
 }
 
-.inputClearBtn {
+.inputInlineActions {
   position: absolute;
-  right: 10px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.inputSubmitBtn {
+  background: var(--accent-brand, #d97706);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.inputSubmitBtn:hover {
+  filter: brightness(1.08);
+}
+
+.inputClearBtn {
   background: transparent;
   border: none;
   color: var(--text-tertiary);
@@ -1517,6 +1542,7 @@
   line-height: var(--leading-normal);
   transition: color 0.15s ease;
   word-break: break-word;
+  white-space: pre-wrap;
 }
 
 .completedTask .taskText {
@@ -1527,12 +1553,14 @@
 .editInput {
   font-size: var(--text-base);
   font-family: var(--font-sans);
+  line-height: var(--leading-normal);
   color: var(--text-primary);
   border: 1px solid var(--accent-brand);
   background: var(--surface-default);
-  padding: 2px 6px;
+  padding: 6px 8px;
   border-radius: 4px;
   width: 100%;
+  resize: vertical;
   outline: none;
   box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
 }

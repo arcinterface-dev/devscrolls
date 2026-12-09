@@ -135,7 +135,7 @@ async def start_dev_task_planning(
             run_status="running",
             increment_attempt=bool(existing_task_id),
         )
-        repo_files = await github_dev_client.list_repo_files(prefix_filter="src/", limit=100)
+        repo_files = await github_dev_client.list_repo_files(prefix_filter="src/", limit=250)
         await workflow_tracker.mark_node(
             run_id, "dev_task", "repo_scan", "success",
             output_payload={"file_count": len(repo_files), "sample_files": repo_files[:25]},
@@ -291,7 +291,7 @@ async def execute_dev_implementation(
                     "Add an extra prompt specifying the exact file path and re-run."
                 )
 
-            ctx["fetched_files"] = {k: v[:10000] for k, v in preloaded_files.items()}
+            ctx["fetched_files"] = {k: v for k, v in preloaded_files.items()}
             await workflow_tracker.mark_node(
                 run_id, "dev_task", "fetch_files", "success",
                 output_payload={
