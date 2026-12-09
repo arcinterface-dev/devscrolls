@@ -151,6 +151,34 @@ class Settings(BaseSettings):
     KIT_API_KEY: str = Field(default="", description="Kit (ConvertKit) API Key")
     KIT_API_SECRET: str = Field(default="tjKJdAp4kMrlXlLCehRdJAX1d50x9DXOS-Ob_UnFW7Q", description="Kit (ConvertKit) API Secret for broadcasts and subscribers")
 
+    # -------------------------------------------------------------------------
+    # Live Workflow Dashboard & Admin RBAC
+    # -------------------------------------------------------------------------
+    ADMIN_EMAILS: list[str] = Field(
+        default_factory=lambda: ["santhanakrishnanstark@gmail.com"],
+        description="Admin Google/GitHub emails authorized to view & trigger workflow dashboard actions"
+    )
+    FRONTEND_ADMIN_WORKFLOW_URL: str = Field(
+        default="https://www.devscrolls.dev/admin/workflow",
+        description="Canonical URL for the private n8n-style workflow dashboard"
+    )
+    PUBLIC_BACKEND_URL: str = Field(
+        default="https://devscrolls-blog-automation.onrender.com",
+        description="Public HTTPS base URL of this FastAPI backend"
+    )
+
+    @field_validator("ADMIN_EMAILS", mode="before")
+    @classmethod
+    def parse_admin_emails(cls, v):
+        if isinstance(v, str):
+            v_str = v.strip()
+            if not v_str:
+                return ["santhanakrishnanstark@gmail.com"]
+            return [e.strip().lower() for e in v_str.split(",") if e.strip()]
+        if isinstance(v, (list, tuple, set)):
+            return [str(e).strip().lower() for e in v if str(e).strip()]
+        return v
+
     def get_provider_for_agent(self, agent_role: str) -> AIProviderType:
         """Returns the configured AI provider for a specific agent role,
         falling back to DEFAULT_AI_PROVIDER if no specific override is set.

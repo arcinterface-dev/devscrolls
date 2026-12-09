@@ -16,6 +16,7 @@ from app.schemas.database import GenerationJob, JobStage
 from app.storage.repositories import ConversationRepository, InputSessionRepository
 from app.telegram.bot_client import bot_client
 from app.workers.job_queue import job_queue
+from app.workers.workflow_tracker import workflow_tracker
 
 logger = logging.getLogger(__name__)
 
@@ -80,7 +81,32 @@ class JobProcessor:
                 await self._execute_default_stage(current_job)
                 continue
 
+            conv = await self.conv_repo.get_by_id(current_job.conversation_id)
+            wf_run = None
+            if conv:
+                latest_sess = await self.session_repo.get_latest_session(conv.id)
+                title_hint = (current_job.perspective_output or {}).get("proposed_title") or "Blog Article Pipeline"
+                wf_run = await workflow_tracker.ensure_blog_run(
+                    job_id=current_job.id,
+                    title=title_hint,
+                    user_id=conv.telegram_user_id,
+                    chat_id=conv.telegram_user_id,
+                    conversation_id=conv.id,
+                    transcript_preview=(latest_sess.effective_transcript or "") if latest_sess else "",
+                )
+
             try:
+                if wf_run:
+                    await workflow_tracker.mark_node(
+                        wf_run.id,
+                        "blog_pipeline",
+                        stage_name,
+                        "running",
+                        input_payload={"job_id": str(job_id), "stage": stage_name},
+                        extra_prompt=wf_run.extra_prompt,
+                        run_status="running",
+                    )
+
                 logger.info(f"Executing handler for stage '{stage_name}' on job {job_id}...")
                 await handler(current_job)
 
@@ -88,6 +114,55 @@ class JobProcessor:
                 refreshed = await self.queue.get_job(job_id)
                 if not refreshed:
                     break
+
+                if wf_run:
+                    stage_out = {}
+                    if stage_name == "perspective_analysis" and refreshed.perspective_output:
+                        stage_out = {
+                            "proposed_title": refreshed.perspective_output.get("proposed_title"),
+                            "claims_count": len(refreshed.perspective_output.get("claims", [])),
+                        }
+                        if refreshed.perspective_output.get("proposed_title"):
+                            await workflow_tracker.repo.update_run(
+                                wf_run.id, {"title": str(refreshed.perspective_output.get("proposed_title"))[:250]}
+                            )
+                    elif stage_name == "research" and refreshed.research_output:
+                        stage_out = {
+                            "claims_researched": len(refreshed.research_output.get("claims_researched", [])),
+                            "credits_consumed": refreshed.research_output.get("credits_consumed", 0),
+                        }
+                    elif stage_name == "fact_check" and refreshed.factcheck_output:
+                        stage_out = {
+                            "overall_accuracy_score": refreshed.factcheck_output.get("overall_accuracy_score"),
+                            "human_approval_required": refreshed.factcheck_output.get("human_approval_required"),
+                        }
+
+                    if refreshed.status in ("awaiting_clarification", "awaiting_approval"):
+                        await workflow_tracker.mark_node(
+                            wf_run.id,
+                            "blog_pipeline",
+                            stage_name,
+                            "paused" if stage_name in ("perspective_analysis", "fact_check") else "success",
+                            output_payload=stage_out,
+                            run_status="awaiting_approval" if refreshed.status == "awaiting_approval" else "paused",
+                        )
+                        if stage_name == "writing":
+                            await workflow_tracker.mark_node(
+                                wf_run.id,
+                                "blog_pipeline",
+                                "user_review",
+                                "paused",
+                                input_payload=stage_out,
+                                run_status="awaiting_approval",
+                            )
+                    elif refreshed.status == "completed":
+                        await workflow_tracker.mark_node(
+                            wf_run.id, "blog_pipeline", stage_name, "success", output_payload=stage_out, run_status="completed"
+                        )
+                    elif refreshed.current_stage != stage_name:
+                        await workflow_tracker.mark_node(
+                            wf_run.id, "blog_pipeline", stage_name, "success", output_payload=stage_out
+                        )
 
                 # If stage didn't change and status remains processing, avoid infinite loop
                 if refreshed.current_stage == stage_name and refreshed.status == "processing":
@@ -99,28 +174,41 @@ class JobProcessor:
                 fail_msg = f"Error in {stage_name}: {str(e)}"
                 await self.queue.mark_failed(job_id, fail_msg)
 
-                # Send transparent error notification with quick-action retry button
-                conv = await self.conv_repo.get_by_id(current_job.conversation_id)
+                if wf_run:
+                    await workflow_tracker.mark_node(
+                        wf_run.id,
+                        "blog_pipeline",
+                        stage_name,
+                        "failed",
+                        error_log=str(e),
+                        run_status="failed",
+                    )
+
+                # Send transparent error notification with quick-action retry button & Live Workflow link
                 if conv:
                     error_card = (
                         f"⚠️ <b>Pipeline Interrupted at Stage: {stage_name}</b>\n\n"
                         f"<code>{str(e)[:250]}</code>\n\n"
                         "Your voice transcript and earlier stages are safely preserved in the database."
                     )
-                    retry_keyboard = {
-                        "inline_keyboard": [
-                            [
-                                {
-                                    "text": "🔄 Retry This Stage",
-                                    "callback_data": f"job_resume:{job_id}"
-                                },
-                                {
-                                    "text": "🛑 Cancel Job",
-                                    "callback_data": f"corr_cancel:{job_id}"
-                                }
-                            ]
+                    buttons = [
+                        [
+                            {
+                                "text": "🔄 Retry This Stage",
+                                "callback_data": f"job_resume:{job_id}"
+                            },
+                            {
+                                "text": "🛑 Cancel Job",
+                                "callback_data": f"corr_cancel:{job_id}"
+                            }
                         ]
-                    }
+                    ]
+                    if wf_run:
+                        buttons.insert(0, [{
+                            "text": "🔍 Debug & Re-trigger in Live Workflow",
+                            "url": workflow_tracker.build_dashboard_url(wf_run.short_id),
+                        }])
+                    retry_keyboard = {"inline_keyboard": buttons}
                     await bot_client.send_message(
                         chat_id=conv.telegram_user_id,
                         text=error_card,

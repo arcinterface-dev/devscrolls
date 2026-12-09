@@ -1,6 +1,20 @@
-"""Inline keyboard markups for ScrollBot Software Developer Agent workflows.
-"""
+"""Inline keyboard markups for ScrollBot Software Developer Agent workflows."""
 from typing import Any, Dict, List, Optional
+from app.workers.workflow_tracker import workflow_tracker
+
+
+def get_dev_workflow_link_keyboard(task_id: str) -> Dict[str, Any]:
+    """Single link button to inspect a live running task in the n8n-style dashboard."""
+    return {
+        "inline_keyboard": [
+            [
+                {
+                    "text": "🔍 Open Live Workflow",
+                    "url": workflow_tracker.build_dashboard_url(task_id),
+                }
+            ]
+        ]
+    }
 
 
 def get_dev_plan_keyboard(task_id: str) -> Dict[str, Any]:
@@ -11,6 +25,12 @@ def get_dev_plan_keyboard(task_id: str) -> Dict[str, Any]:
                 {
                     "text": "✅ Approve & Implement",
                     "callback_data": f"dev_approve:{task_id}",
+                }
+            ],
+            [
+                {
+                    "text": "🔍 Inspect / Guide in Workflow",
+                    "url": workflow_tracker.build_dashboard_url(task_id),
                 }
             ],
             [
@@ -31,7 +51,6 @@ def get_dev_deploy_keyboard(
     """Keyboard presented after successful build verification (Gate 2)."""
     buttons: List[List[Dict[str, str]]] = []
 
-    # Optional Preview & PR URL buttons
     top_row: List[Dict[str, str]] = []
     if preview_url:
         top_row.append({"text": "🌐 View Preview", "url": preview_url})
@@ -40,7 +59,13 @@ def get_dev_deploy_keyboard(
     if top_row:
         buttons.append(top_row)
 
-    # Action buttons
+    buttons.append([
+        {
+            "text": "🔍 Live Workflow Trace",
+            "url": workflow_tracker.build_dashboard_url(task_id),
+        }
+    ])
+
     buttons.append([
         {
             "text": "🚀 Merge to Production",
@@ -58,12 +83,18 @@ def get_dev_deploy_keyboard(
 
 
 def get_dev_failure_keyboard(task_id: str) -> Dict[str, Any]:
-    """Keyboard presented when build verification fails after the 1-shot auto-fix."""
+    """Keyboard presented when build verification fails."""
     return {
         "inline_keyboard": [
             [
                 {
-                    "text": "🔄 Retry with Guidance",
+                    "text": "🔍 Debug & Retry in Workflow",
+                    "url": workflow_tracker.build_dashboard_url(task_id),
+                }
+            ],
+            [
+                {
+                    "text": "🔄 Retry via Chat Guidance",
                     "callback_data": f"dev_retry:{task_id}",
                 }
             ],

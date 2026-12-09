@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.health import router as health_router
 from app.api.telegram_webhook import router as webhook_router
 from app.api.worker import router as worker_router
+from app.api.workflow_routes import router as workflow_router
 from app.config.settings import settings
 from app.workers.recovery import run_startup_recovery
 import app.ai.agents.stage_handlers  # Registers AI agent pipeline stage handlers
@@ -67,10 +68,15 @@ def create_app() -> FastAPI:
         lifespan=lifespan
     )
 
-    # CORS configuration
+    # CORS configuration (supports apex, www, local dev, and Vercel previews)
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["https://devscrolls.dev", "http://localhost:4321"],
+        allow_origins=[
+            "https://devscrolls.dev",
+            "https://www.devscrolls.dev",
+            "http://localhost:4321",
+        ],
+        allow_origin_regex=r"https://devscrolls.*\.vercel\.app",
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -80,6 +86,7 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(webhook_router)
     app.include_router(worker_router)
+    app.include_router(workflow_router)
 
     return app
 

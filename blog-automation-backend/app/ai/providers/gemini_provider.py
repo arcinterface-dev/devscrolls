@@ -3,7 +3,7 @@ Uses the official google-genai SDK for multimodal audio transcription and struct
 """
 import asyncio
 import logging
-from typing import Type, TypeVar
+from typing import Any, Type, TypeVar
 from pydantic import BaseModel
 
 from app.ai.provider_interface import AIProvider, TranscriptionResult, UsageMetadata

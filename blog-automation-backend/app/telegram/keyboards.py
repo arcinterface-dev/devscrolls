@@ -1,6 +1,6 @@
 """Telegram inline keyboard builders for the two-stage confirmation gates, major corrections, and draft reviews.
 """
-from typing import Any, Dict
+from typing import Any, Dict, List, Optional
 from uuid import UUID
 
 def get_audio_confirmation_keyboard(session_id: UUID | str) -> Dict[str, Any]:

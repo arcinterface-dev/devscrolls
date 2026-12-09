@@ -335,6 +335,17 @@ async def _handle_transcript_confirm(
     # 2. Enqueue generation job in Supabase
     job = await job_repo.create_job(session.conversation_id)
 
+    # Create live n8n-style workflow run entry immediately so the link works right away
+    from app.workers.workflow_tracker import workflow_tracker
+    wf_run = await workflow_tracker.ensure_blog_run(
+        job_id=job.id,
+        title="New Blog Draft Pipeline",
+        user_id=user_id,
+        chat_id=chat_id,
+        conversation_id=session.conversation_id,
+        transcript_preview=session.effective_transcript or "",
+    )
+
     # 3. Update Telegram UI with confirmation and job tracking info
     confirmation_text = (
         "🚀 <b>AI Processing Enqueued!</b>\n\n"
@@ -349,11 +360,21 @@ async def _handle_transcript_confirm(
         "You will receive progress updates right here as each agent completes its work!"
     )
 
+    workflow_kb = (
+        {
+            "inline_keyboard": [
+                [{"text": "🔍 Open Live Workflow", "url": workflow_tracker.build_dashboard_url(wf_run.short_id)}]
+            ]
+        }
+        if wf_run
+        else None
+    )
+
     await bot_client.edit_message_text(
         chat_id=chat_id,
         message_id=message_id,
         text=confirmation_text,
-        reply_markup=None
+        reply_markup=workflow_kb
     )
 
     # 4. Immediately trigger asynchronous worker cycle

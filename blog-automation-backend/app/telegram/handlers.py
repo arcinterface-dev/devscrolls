@@ -227,12 +227,32 @@ async def _handle_cmd_memories(chat_id: int) -> None:
 
 
 async def _handle_cmd_status(chat_id: int, user_id: int) -> None:
+    from app.workers.workflow_tracker import workflow_tracker
+    from app.config.settings import settings
+
     conv = await conv_repo.get_active_conversation(user_id)
+    latest_wf = None
+    try:
+        recent_runs = await workflow_tracker.repo.list_recent_runs(limit=1)
+        latest_wf = recent_runs[0] if recent_runs else None
+    except Exception:
+        latest_wf = None
+
+    workflow_home_url = settings.FRONTEND_ADMIN_WORKFLOW_URL
     if not conv:
-        await bot_client.send_message(
-            chat_id=chat_id,
-            text="No active blog session found. Send a voice recording or type /newblog to start!"
-        )
+        status_text = "No active blog session found."
+        if latest_wf:
+            wf_url = workflow_tracker.build_dashboard_url(latest_wf.short_id)
+            status_text += (
+                f"\n\n⚙️ <b>Latest Workflow Run:</b> <code>{latest_wf.short_id}</code> ({latest_wf.run_type})\n"
+                f"• <b>Title:</b> {latest_wf.title}\n"
+                f"• <b>Status:</b> <code>{latest_wf.status}</code> @ <code>{latest_wf.current_node}</code>"
+            )
+            kb = {"inline_keyboard": [[{"text": "🔍 Open Live Workflow Dashboard", "url": wf_url}]]}
+        else:
+            kb = {"inline_keyboard": [[{"text": "🔍 Open Workflow Dashboard", "url": workflow_home_url}]]}
+
+        await bot_client.send_message(chat_id=chat_id, text=status_text, reply_markup=kb)
         return
 
     active_job = await job_repo.get_active_job_for_conversation(conv.id)
@@ -261,7 +281,20 @@ async def _handle_cmd_status(chat_id: int, user_id: int) -> None:
             f"• <b>Transcript Confirmed:</b> <code>{latest_session.transcript_status}</code>\n"
         )
 
-    reply_markup = None
+    buttons = []
+    if latest_wf:
+        status_text += (
+            f"\n⚙️ <b>Latest Live Workflow:</b> <code>{latest_wf.short_id}</code>\n"
+            f"• <b>Type:</b> <code>{latest_wf.run_type}</code> | <b>Status:</b> <code>{latest_wf.status}</code>\n"
+            f"• <b>Node:</b> <code>{latest_wf.current_node}</code>\n"
+        )
+        buttons.append([{
+            "text": f"🔍 Inspect Workflow ({latest_wf.short_id})",
+            "url": workflow_tracker.build_dashboard_url(latest_wf.short_id),
+        }])
+    else:
+        buttons.append([{"text": "🔍 Open Workflow Dashboard", "url": workflow_home_url}])
+
     if active_job:
         friendly_stage = stage_names.get(active_job.current_stage, active_job.current_stage)
         status_emoji = "🟢" if active_job.status == "processing" else ("🟡" if active_job.status == "queued" else "🔴")
@@ -275,21 +308,18 @@ async def _handle_cmd_status(chat_id: int, user_id: int) -> None:
             status_text += f"• <b>Last Issue:</b> <code>{active_job.error_message}</code>\n"
 
         if active_job.status in ["processing", "queued", "failed"]:
-            reply_markup = {
-                "inline_keyboard": [
-                    [
-                        {
-                            "text": "▶️ Resume / Run Next Stage",
-                            "callback_data": f"job_resume:{active_job.id}"
-                        },
-                        {
-                            "text": "🛑 Cancel Job",
-                            "callback_data": f"job_cancel:{active_job.id}"
-                        }
-                    ]
-                ]
-            }
+            buttons.append([
+                {
+                    "text": "▶️ Resume / Run Next Stage",
+                    "callback_data": f"job_resume:{active_job.id}"
+                },
+                {
+                    "text": "🛑 Cancel Job",
+                    "callback_data": f"job_cancel:{active_job.id}"
+                }
+            ])
 
+    reply_markup = {"inline_keyboard": buttons} if buttons else None
     await bot_client.send_message(chat_id=chat_id, text=status_text, reply_markup=reply_markup)
 
 

@@ -49,6 +49,12 @@ async def handle_perspective_analysis_stage(job: GenerationJob) -> None:
 
     transcript = session.effective_transcript
 
+    # Incorporate any injected author guidance from the Live Workflow Dashboard
+    from app.workers.workflow_tracker import workflow_tracker
+    wf_run = await workflow_tracker.repo.get_run_by_job_id(job.id)
+    if wf_run and wf_run.extra_prompt and wf_run.extra_prompt.strip():
+        transcript = f"{transcript}\n\n[Author Live Dashboard Guidance]: {wf_run.extra_prompt.strip()}"
+
     # Retrieve past author perspectives & war stories on this topic
     from app.knowledge.retrieval import knowledge_retriever
     knowledge_ctx = await knowledge_retriever.retrieve_relevant_knowledge(transcript[:300])
@@ -334,6 +340,14 @@ async def handle_writing_stage(job: GenerationJob) -> None:
 
     factcheck_data = job.factcheck_output or {}
     factcheck_output = FactCheckOutput.model_validate(factcheck_data)
+
+    # Inject any author guidance from the Live Workflow Dashboard into writing perspective
+    from app.workers.workflow_tracker import workflow_tracker
+    wf_run = await workflow_tracker.repo.get_run_by_job_id(job.id)
+    if wf_run and wf_run.extra_prompt and wf_run.extra_prompt.strip():
+        perspective_output.important_observations.append(
+            f"[Author Dashboard Guidance]: {wf_run.extra_prompt.strip()}"
+        )
 
     # Determine target category
     target_cat = "frontend"

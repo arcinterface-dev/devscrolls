@@ -199,5 +199,52 @@ class GitHubDevClient:
                 logger.warning(f"Could not delete branch '{branch_name}': {e}")
                 return False
 
+    async def list_repo_files(self, prefix_filter: str = "src/", limit: int = 120) -> list[str]:
+        """Lists real file paths from the repository's base branch via GitHub Trees API."""
+        url = f"{self.api_base}/repos/{self.owner}/{self.repo}/git/trees/{self.base_branch}"
+        params = {"recursive": "1"}
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            try:
+                resp = await client.get(url, headers=self._headers(), params=params)
+                if resp.status_code != 200:
+                    logger.warning(f"GitHub tree fetch returned {resp.status_code}")
+                    return []
+                tree = resp.json().get("tree", [])
+                files = [
+                    item["path"]
+                    for item in tree
+                    if item.get("type") == "blob"
+                    and (item["path"].startswith(prefix_filter) or item["path"] in ("package.json", "astro.config.mjs"))
+                ]
+                return files[:limit]
+            except Exception as e:
+                logger.warning(f"Error listing repo files from GitHub: {e}")
+                return []
+
+    async def get_latest_workflow_run(self, branch_name: str) -> Optional[Dict[str, Any]]:
+        """Fetches the most recent GitHub Actions run status for a feature branch."""
+        url = f"{self.api_base}/repos/{self.owner}/{self.repo}/actions/runs"
+        params = {"branch": branch_name, "per_page": 5}
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            try:
+                resp = await client.get(url, headers=self._headers(), params=params)
+                if resp.status_code != 200:
+                    return None
+                runs = resp.json().get("workflow_runs", [])
+                if not runs:
+                    return None
+                latest = runs[0]
+                return {
+                    "id": latest.get("id"),
+                    "name": latest.get("name"),
+                    "status": latest.get("status"),
+                    "conclusion": latest.get("conclusion"),
+                    "html_url": latest.get("html_url"),
+                    "head_sha": latest.get("head_sha"),
+                }
+            except Exception as e:
+                logger.warning(f"Error fetching workflow run for {branch_name}: {e}")
+                return None
+
 
 github_dev_client = GitHubDevClient()

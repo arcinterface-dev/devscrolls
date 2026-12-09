@@ -1,0 +1,92 @@
+name: ScrollBot Branch Build Verification
+
+on:
+  push:
+    branches:
+      - 'feat/bot-*'
+
+jobs:
+  verify:
+    name: Astro Check & Production Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Feature Branch
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run astro check (if installed) & npm run build
+        id: verify_build
+        shell: bash
+        run: |
+          set +e
+          if node -e "require.resolve('@astrojs/check')" >/dev/null 2>&1; then
+            npx astro check --no-interactive > /tmp/astro_check.log 2>&1
+            CHECK_EXIT=$?
+          else
+            echo "Skipped astro check (@astrojs/check not installed in package.json)" > /tmp/astro_check.log
+            CHECK_EXIT=0
+          fi
+          npm run build > /tmp/npm_build.log 2>&1
+          BUILD_EXIT=$?
+          echo "check_exit=$CHECK_EXIT" >> "$GITHUB_OUTPUT"
+          echo "build_exit=$BUILD_EXIT" >> "$GITHUB_OUTPUT"
+          cat /tmp/astro_check.log
+          cat /tmp/npm_build.log
+          if [ "$CHECK_EXIT" -eq 0 ] && [ "$BUILD_EXIT" -eq 0 ]; then
+            echo "status=success" >> "$GITHUB_OUTPUT"
+          else
+            echo "status=failed" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report Verification Result to ScrollBot Backend
+        if: always()
+        shell: bash
+        env:
+          INTERNAL_SECRET: ${{ secrets.INTERNAL_API_SECRET }}
+          CI_STATUS: ${{ steps.verify_build.outputs.status }}
+          BRANCH_NAME: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const checkLog = fs.existsSync("/tmp/astro_check.log") ? fs.readFileSync("/tmp/astro_check.log", "utf8").slice(-2000) : "";
+            const buildLog = fs.existsSync("/tmp/npm_build.log") ? fs.readFileSync("/tmp/npm_build.log", "utf8").slice(-2500) : "";
+            const branch = process.env.BRANCH_NAME || "";
+            const parts = branch.replace("feat/bot-", "").split("-");
+            const taskShortId = parts[0] || "";
+            const payload = {
+              branch_name: branch,
+              task_short_id: taskShortId,
+              commit_sha: process.env.COMMIT_SHA,
+              status: process.env.CI_STATUS === "success" ? "success" : "failed",
+              run_url: process.env.RUN_URL,
+              astro_check_output: checkLog,
+              build_output: buildLog
+            };
+            fetch("https://devscrolls-blog-automation.onrender.com/api/workflow/github-verify-callback", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                ...(process.env.INTERNAL_SECRET ? { "X-Internal-Secret": process.env.INTERNAL_SECRET } : {})
+              },
+              body: JSON.stringify(payload)
+            }).then(async r => {
+              console.log("Webhook callback status:", r.status, await r.text());
+            }).catch(err => {
+              console.error("Webhook callback error:", err);
+            });
+          '
+
+      - name: Fail Job if Verification Failed
+        if: steps.verify_build.outputs.status != 'success'
+        run: exit 1

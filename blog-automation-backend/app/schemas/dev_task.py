@@ -11,6 +11,7 @@ DevTaskStatus = Literal[
     "awaiting_approval",
     "coding",
     "verifying",
+    "ci_pending",
     "ready_for_review",
     "merged",
     "rejected",

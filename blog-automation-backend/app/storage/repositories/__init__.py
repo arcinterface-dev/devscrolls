@@ -8,6 +8,7 @@ from app.storage.repositories.claim_repo import ClaimRepository
 from app.storage.repositories.knowledge_repo import KnowledgeRepository
 from app.storage.repositories.usage_repo import UsageRepository
 from app.storage.repositories.publishing_repo import PublishingRepository
+from app.storage.repositories.workflow_repo import WorkflowRepository
 
 __all__ = [
     "BaseRepository",
@@ -20,5 +21,6 @@ __all__ = [
     "KnowledgeRepository",
     "UsageRepository",
     "PublishingRepository",
+    "WorkflowRepository",
 ]
 

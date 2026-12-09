@@ -79,42 +79,51 @@ class DevSoftwareEngineerAgent:
         chat_id: int,
         goal: str,
         remote_file_fetcher=None,
+        repo_files: Optional[List[str]] = None,
+        extra_prompt: Optional[str] = None,
     ) -> Tuple[DevTaskPlan, int]:
         """Generates a scoped implementation plan for the given goal."""
+        file_list_str = (
+            "\n".join(f"- {p}" for p in repo_files[:90])
+            if repo_files
+            else (
+                "- src/components/Header.astro\n- src/components/Footer.astro\n"
+                "- src/components/NewsletterForm.astro\n- src/components/Card.astro\n"
+                "- src/components/ThemeToggle.astro\n- src/components/arcade/ArcadeHub.tsx\n"
+                "- src/layouts/BaseLayout.astro\n- src/layouts/ArticleLayout.astro\n"
+                "- src/layouts/ToolLayout.astro\n- src/styles/global.css"
+            )
+        )
+
         system_prompt = (
             "You are a Senior Full-Stack & Astro Architect for the DevScrolls engineering blog. "
             "DevScrolls is built with Astro 7, React 19, Tailwind CSS, and TypeScript. "
-            "Analyze the user's task and identify the MINIMAL set of files (1 or 2 at most) to touch. "
-            "Keep the action summary concise and risk assessment realistic. "
-            "Available components include: src/components/Header.astro, Footer.astro, "
-            "NewsletterForm.astro, Card.astro, ThemeToggle.astro, ArcadeHub.tsx, "
-            "src/layouts/BaseLayout.astro, ArticleLayout.astro, and src/styles/global.css."
+            "Analyze the user's task and identify the MINIMAL exact set of existing files (1 or 2 at most) to touch. "
+            "Keep the action summary concise and risk assessment realistic.\n\n"
+            f"Verified Repository Files:\n{file_list_str}"
+        )
+
+        guidance_block = (
+            f"\n\n<author_guidance>\n{extra_prompt.strip()}\n</author_guidance>\n"
+            "Incorporate this explicit author guidance carefully without violating site architecture."
+            if extra_prompt and extra_prompt.strip()
+            else ""
         )
 
         user_prompt = (
-            f"Goal: {goal}\n\n"
-            "Identify the exact file to modify and outline the precise changes needed. "
-            "Do NOT invent imaginary components or rewrite unrelated files."
+            f"Goal: {goal}{guidance_block}\n\n"
+            "Identify the exact existing file path(s) from the verified list and outline the precise changes needed. "
+            "Do NOT invent imaginary files or rewrite unrelated files."
         )
 
-        try:
-            structured, usage = await self.provider.generate_structured(
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                response_schema=PlanStructuredOutput,
-                temperature=0.2,
-                max_tokens=MAX_PLAN_OUTPUT_TOKENS,
-            )
-            tokens_used = usage.input_tokens + usage.output_tokens
-        except Exception as e:
-            logger.warning(f"Structured plan generation fallback: {e}")
-            structured = PlanStructuredOutput(
-                target_files=["src/components/Header.astro"],
-                action_summary=f"Implement change for: {goal}",
-                diff_preview="CSS and layout update",
-                risk_level="Low",
-            )
-            tokens_used = 800
+        structured, usage = await self.provider.generate_structured(
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            response_schema=PlanStructuredOutput,
+            temperature=0.2,
+            max_tokens=MAX_PLAN_OUTPUT_TOKENS,
+        )
+        tokens_used = usage.input_tokens + usage.output_tokens
 
         plan = DevTaskPlan(
             task_id=task_id,
@@ -135,19 +144,27 @@ class DevSoftwareEngineerAgent:
         goal: str,
         target_files: List[str],
         remote_file_fetcher=None,
+        preloaded_files: Optional[Dict[str, str]] = None,
+        extra_prompt: Optional[str] = None,
     ) -> Tuple[Dict[str, str], str, int]:
         """Produces updated complete file contents for each target file.
         Returns: (modified_files_dict, summary, tokens_used).
         """
         file_contexts = {}
         for fpath in target_files:
-            content = self._read_local_file(fpath)
+            content = (preloaded_files or {}).get(fpath) or self._read_local_file(fpath)
             if not content and remote_file_fetcher:
-                fetched = await remote_file_fetcher(fpath)
+                fetched = await remote_file_fetcher(fpath.lstrip("/\\"))
                 if fetched:
                     content = fetched[0]
             if content:
-                file_contexts[fpath] = self._truncate_code_context(content)
+                file_contexts[fpath] = self._truncate_code_context(content, max_chars=8000)
+
+        if not file_contexts:
+            raise RuntimeError(
+                f"Could not fetch content for any target file: {target_files}. "
+                "Verify target file paths or provide exact file paths via extra guidance."
+            )
 
         system_prompt = (
             "You are a Senior Astro and TypeScript Engineer. "
@@ -161,8 +178,14 @@ class DevSoftwareEngineerAgent:
             [f"--- FILE: {p} ---\n{c}" for p, c in file_contexts.items()]
         )
 
+        guidance_block = (
+            f"\n\n<author_guidance>\n{extra_prompt.strip()}\n</author_guidance>\n"
+            if extra_prompt and extra_prompt.strip()
+            else ""
+        )
+
         user_prompt = (
-            f"Goal: {goal}\n\n"
+            f"Goal: {goal}{guidance_block}\n\n"
             f"Existing Code Context:\n{context_str}\n\n"
             "Return the full updated content for each file that needs changes."
         )
@@ -176,7 +199,9 @@ class DevSoftwareEngineerAgent:
                 max_tokens=MAX_CODE_OUTPUT_TOKENS,
             )
             tokens_used = usage.input_tokens + usage.output_tokens
-            modified_files = {item.filepath: item.updated_content for item in structured.files}
+            modified_files = {item.filepath: item.updated_content for item in structured.files if item.updated_content.strip()}
+            if not modified_files:
+                raise RuntimeError("Model returned an empty patch with no file modifications.")
             summary = structured.summary_of_changes
             return modified_files, summary, tokens_used
         except Exception as e:

@@ -5,6 +5,7 @@ and coordinates the strictly 1-shot auto-fix loop.
 import asyncio
 import logging
 import os
+import shutil
 from pathlib import Path
 from typing import Dict, Optional, Tuple
 
@@ -66,8 +67,13 @@ class DevVerifier:
         auto_fix_attempted = False
         auto_fix_passed = False
 
-        # 1. Check if running in a local clone with node_modules
-        is_local_env = (self.repo_path / "package.json").exists()
+        # 1. Check if running in a local clone with both node_modules AND npm binary available
+        npm_bin = shutil.which("npm.cmd") if os.name == "nt" else shutil.which("npm")
+        is_local_env = bool(
+            npm_bin
+            and (self.repo_path / "package.json").exists()
+            and (self.repo_path / "node_modules").exists()
+        )
 
         if is_local_env:
             try:
@@ -119,9 +125,9 @@ class DevVerifier:
                     target.write_text(original, encoding="utf-8")
 
         else:
-            # Headless / cloud environment: assume clean code generation
+            # Cloud environment (Render Python): commit branch & let GitHub Actions verify build
             code = 0
-            build_log = "Verified via headless cloud commit."
+            build_log = "Pushed to GitHub feature branch. Waiting for GitHub Actions (astro check + npm run build)."
 
         # If build failed after the 1-shot auto-fix, fail-fast and do not push to GitHub
         if code != 0:
@@ -190,15 +196,15 @@ class DevVerifier:
             goal=goal,
             modified_files=modified_files,
             diff_summary=diff_summary,
-            build_passed=True,
-            build_log="Build completed successfully in simulation.",
+            build_passed=is_local_env,
+            build_log=build_log,
             tokens_used=tokens_spent,
             auto_fix_attempted=auto_fix_attempted,
             auto_fix_passed=auto_fix_passed,
             vercel_preview_url=preview_url,
             pull_request_url=pr_info.get("html_url") if pr_info else None,
             pull_number=pr_info.get("number") if pr_info else None,
-            status="ready_for_review",
+            status="ready_for_review" if is_local_env else "ci_pending",
         )
 
 
