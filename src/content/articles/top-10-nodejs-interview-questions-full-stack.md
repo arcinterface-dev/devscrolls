@@ -23,6 +23,38 @@ I have been on this exact path myself: working extensively on frontend architect
 
 Let's unpack the top 10 Node.js interview questions, breaking past abstractions to understand how the runtime really behaves under the hood.
 
+<nav class="article-toc" aria-label="Question Table of Contents">
+  <div class="article-toc-header">
+    <span class="article-toc-title">Table of Contents: Jump to a Question</span>
+    <span class="article-toc-count">10 Questions</span>
+  </div>
+  <div class="article-toc-group">
+    <div class="article-toc-group-title">Core Concurrency: Threading, libuv, and the Event Loop</div>
+    <ol class="article-toc-list">
+      <li><a class="article-toc-link" href="#q1-is-nodejs-single-threaded-or-multi-threaded"><span class="article-toc-badge">Q1</span><span>Is Node.js single-threaded or multi-threaded?</span></a></li>
+      <li><a class="article-toc-link" href="#q2-how-does-nodejs-handle-thousands-of-concurrent-requests-without-blocking"><span class="article-toc-badge">Q2</span><span>How does Node.js handle thousands of concurrent requests without blocking?</span></a></li>
+      <li><a class="article-toc-link" href="#q3-what-is-the-anatomical-breakdown-of-the-libuv-event-loop-phases"><span class="article-toc-badge">Q3</span><span>What is the anatomical breakdown of the libuv Event Loop phases?</span></a></li>
+    </ol>
+  </div>
+  <div class="article-toc-group">
+    <div class="article-toc-group-title">Execution Order: Microtasks, Macrotasks, and Timers</div>
+    <ol class="article-toc-list" start="4">
+      <li><a class="article-toc-link" href="#q4-setimmediate-vs-settimeout-vs-processnexttick-what-wins-the-race"><span class="article-toc-badge">Q4</span><span>setImmediate vs. setTimeout vs. process.nextTick: What wins the race?</span></a></li>
+      <li><a class="article-toc-link" href="#q5-what-is-the-priority-difference-between-microtasks-and-macrotasks"><span class="article-toc-badge">Q5</span><span>What is the priority difference between microtasks and macrotasks?</span></a></li>
+    </ol>
+  </div>
+  <div class="article-toc-group">
+    <div class="article-toc-group-title">Performance and System Internals Under Load</div>
+    <ol class="article-toc-list" start="6">
+      <li><a class="article-toc-link" href="#q6-how-do-you-prevent-event-loop-starvation-under-heavy-computational-load"><span class="article-toc-badge">Q6</span><span>How do you prevent event loop starvation under heavy computational load?</span></a></li>
+      <li><a class="article-toc-link" href="#q7-what-is-the-role-of-uv_threadpool_size"><span class="article-toc-badge">Q7</span><span>What is the role of UV_THREADPOOL_SIZE?</span></a></li>
+      <li><a class="article-toc-link" href="#q8-worker-threads-vs-cluster-module-when-should-you-use-which"><span class="article-toc-badge">Q8</span><span>Worker Threads vs. Cluster Module: When should you use which?</span></a></li>
+      <li><a class="article-toc-link" href="#q9-how-do-you-debug-and-detect-memory-leaks-in-a-production-nodejs-service"><span class="article-toc-badge">Q9</span><span>How do you debug and detect memory leaks in a production Node.js service?</span></a></li>
+      <li><a class="article-toc-link" href="#q10-what-is-the-exact-execution-lifecycle-of-fsreadfile"><span class="article-toc-badge">Q10</span><span>What is the exact execution lifecycle of <code>fs.readFile</code>?</span></a></li>
+    </ol>
+  </div>
+</nav>
+
 ## Why Single-Discipline Developers Are Transitioning to Full-Stack
 
 Pure frontend engineers often treat the server as an opaque black box that yields JSON. But when systems face memory pressure, TCP backpressure, or blocking operations, that abstraction breaks.
