@@ -8,6 +8,7 @@ from uuid import UUID
 from app.config.settings import settings
 from app.schemas.workflow import WorkflowRunRecord, WorkflowRunStatus, WorkflowStepStatus
 from app.storage.repositories.workflow_repo import WorkflowRepository
+from app.workers.workflow_events import workflow_event_bus
 
 logger = logging.getLogger(__name__)
 
@@ -71,6 +72,7 @@ class WorkflowTracker:
                 status="running",
             )
             await self.repo.seed_steps(run.id, DEV_TASK_NODES)
+            workflow_event_bus.publish("run_created", {"run": run.model_dump(mode="json")})
             return run
         except Exception as e:
             logger.warning(f"WorkflowTracker.start_dev_run skipped (non-fatal): {e}")
@@ -112,6 +114,7 @@ class WorkflowTracker:
                     status="success",
                     output_payload={"transcript_preview": transcript_preview[:1500]},
                 )
+            workflow_event_bus.publish("run_created", {"run": run.model_dump(mode="json")})
             return run
         except Exception as e:
             logger.warning(f"WorkflowTracker.ensure_blog_run skipped (non-fatal): {e}")
@@ -136,7 +139,7 @@ class WorkflowTracker:
             return
         try:
             order, label = _node_meta(run_type, node_key)
-            await self.repo.upsert_step(
+            step_record = await self.repo.upsert_step(
                 run_id=run_id,
                 step_order=order,
                 node_key=node_key,
@@ -160,7 +163,16 @@ class WorkflowTracker:
             if run_updates:
                 updates.update(run_updates)
 
-            await self.repo.update_run(run_id, updates)
+            updated_run = await self.repo.update_run(run_id, updates)
+            workflow_event_bus.publish(
+                "step_updated",
+                {
+                    "run_id": str(run_id),
+                    "short_id": updated_run.short_id if updated_run else None,
+                    "run": updated_run.model_dump(mode="json") if updated_run else None,
+                    "step": step_record.model_dump(mode="json") if step_record else None,
+                },
+            )
         except Exception as e:
             logger.warning(f"WorkflowTracker.mark_node skipped (non-fatal): {e}")
 

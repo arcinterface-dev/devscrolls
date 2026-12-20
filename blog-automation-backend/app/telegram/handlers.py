@@ -33,7 +33,26 @@ draft_repo = DraftRepository()
 
 async def handle_message(message: Dict[str, Any]) -> None:
     """Main router for incoming Telegram messages."""
-    chat_id = message["chat"]["id"]
+    chat_id = message.get("chat", {}).get("id")
+    if chat_id is None:
+        logger.warning(f"Ignoring Telegram update without chat_id: {message}")
+        return
+
+    try:
+        await _route_message(message, chat_id)
+    except Exception as e:
+        logger.error(f"Unhandled error in handle_message for chat {chat_id}: {e}", exc_info=True)
+        try:
+            await bot_client.send_message(
+                chat_id=chat_id,
+                text=f"⚠️ <b>ScrollBot encountered an error</b>: <code>{str(e)[:150]}</code>"
+            )
+        except Exception as notify_err:
+            logger.error(f"Failed to send error notification to chat {chat_id}: {notify_err}")
+
+
+async def _route_message(message: Dict[str, Any], chat_id: int) -> None:
+    """Routes an incoming Telegram message after safety-wrapping in handle_message."""
     from_user = message.get("from", {})
     user_id = from_user.get("id")
     username = from_user.get("username")

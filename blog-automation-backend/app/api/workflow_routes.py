@@ -4,7 +4,8 @@ import logging
 from typing import List, Optional
 
 import httpx
-from fastapi import APIRouter, Depends, Header, HTTPException, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
+from fastapi.responses import StreamingResponse
 
 from app.config.settings import settings
 from app.publishing.github_dev_client import github_dev_client
@@ -24,6 +25,7 @@ from app.telegram.handlers_dev import (
     retrigger_dev_node,
 )
 from app.workers.job_processor import job_processor
+from app.workers.workflow_events import format_sse, workflow_event_bus
 from app.workers.workflow_tracker import workflow_tracker
 
 logger = logging.getLogger(__name__)
@@ -80,6 +82,45 @@ async def require_admin_user(authorization: Optional[str] = Header(None)) -> str
             detail=f"Email '{email}' is not on the DevScrolls admin allowlist.",
         )
     return email
+
+
+@router.get("/stream")
+async def stream_workflow_events(
+    request: Request,
+    run_id: Optional[str] = None,
+    _admin_email: str = Depends(require_admin_user),
+):
+    """Server-Sent Events stream pushing workflow run & step updates in real time."""
+    target = (run_id or "").strip()
+
+    async def event_generator():
+        yield format_sse("connected", {"status": "ok", "run_id": target or None})
+        async with workflow_event_bus.subscribe() as queue:
+            while True:
+                if await request.is_disconnected():
+                    break
+                try:
+                    item = await asyncio.wait_for(queue.get(), timeout=15.0)
+                    data = item.get("data", {})
+                    if target and item.get("event") == "step_updated":
+                        matches = target in {str(data.get("run_id") or ""), str(data.get("short_id") or "")}
+                        # Still forward run summaries or matching run step updates
+                        if not matches and data.get("run"):
+                            yield format_sse("run_updated", {"run": data["run"]})
+                            continue
+                    yield format_sse(item.get("event", "message"), data)
+                except asyncio.TimeoutError:
+                    yield format_sse("heartbeat", {"ok": True})
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache, no-transform",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
 
 
 @router.get("/runs", response_model=List[WorkflowRunRecord])

@@ -30,9 +30,10 @@ class GeminiProvider(AIProvider):
             import os
             os.environ["GOOGLE_GENAI_API_VERSION"] = "v1beta"
             from google import genai
+            from google.genai import types
             self._client = genai.Client(
                 api_key=self.api_key,
-                http_options={"api_version": "v1beta"}
+                http_options=types.HttpOptions(api_version="v1beta", timeout=60000),
             )
         return self._client
 
@@ -55,7 +56,7 @@ class GeminiProvider(AIProvider):
 
         part = types.Part.from_bytes(data=audio_bytes, mime_type=mime_type)
 
-        candidate_models = [self.transcription_model_name, "gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash"]
+        candidate_models = [self.transcription_model_name, "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash"]
         seen = set()
         candidate_models = [m for m in candidate_models if m and not (m in seen or seen.add(m))]
 
@@ -101,8 +102,8 @@ class GeminiProvider(AIProvider):
         """Calls Gemini API with automatic exponential backoff on 503/429 and fallback models."""
         client = self._get_client()
         candidate_models = [primary_model]
-        # Robust production fallback models verified active and healthy on Google Gemini API v1beta
-        fallbacks = ["gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-3.8-flash"]
+        # Robust production fallback models; put fast flash-lite models ahead of heavy models on 503/timeout
+        fallbacks = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash"]
         for f in fallbacks:
             if f not in candidate_models:
                 candidate_models.append(f)
@@ -128,14 +129,21 @@ class GeminiProvider(AIProvider):
                         logger.warning(f"Model '{model}' rejected thinking_config; retrying without thinking_config...")
                         active_config = active_config.model_copy(update={"thinking_config": None})
                         continue
-                    is_transient = any(
+                    is_overloaded_or_timeout = any(
                         code in err_str
-                        for code in ["503", "unavailable", "high demand", "429", "resource_exhausted", "quota", "timeout"]
+                        for code in ["503", "504", "unavailable", "high demand", "deadline_exceeded", "timed out", "timeout"]
                     )
-                    if is_transient and attempt < 2:
+                    if is_overloaded_or_timeout:
+                        logger.warning(f"Gemini model '{model}' unavailable/timed out ({e}); failing over immediately...")
+                        break
+                    is_rate_limit = any(
+                        code in err_str
+                        for code in ["429", "resource_exhausted", "quota"]
+                    )
+                    if is_rate_limit and attempt < 2:
                         backoff = 1.5 * attempt
                         logger.warning(
-                            f"Gemini model '{model}' returned transient error on attempt {attempt}: {e}. "
+                            f"Gemini model '{model}' rate-limited on attempt {attempt}: {e}. "
                             f"Retrying in {backoff}s..."
                         )
                         await asyncio.sleep(backoff)
@@ -158,11 +166,13 @@ class GeminiProvider(AIProvider):
         from google.genai import types
 
         effective_max = max(max_tokens, 2048)
+        req_timeout_ms = 15000 if max_tokens <= 2048 else 60000
         config = types.GenerateContentConfig(
             system_instruction=system_prompt,
             temperature=temperature,
             max_output_tokens=effective_max,
             thinking_config=types.ThinkingConfig(thinking_budget=256 if max_tokens <= 2048 else 512),
+            http_options=types.HttpOptions(api_version="v1beta", timeout=req_timeout_ms),
         )
 
         response, used_model = await self._call_with_retry_and_fallback(
@@ -216,6 +226,7 @@ class GeminiProvider(AIProvider):
             cur_max = effective_max if parse_attempt == 0 else max(effective_max * 2, 8192)
             cur_budget = budget if parse_attempt == 0 else 0
 
+            req_timeout_ms = 15000 if max_tokens <= 2048 else 60000
             config = types.GenerateContentConfig(
                 system_instruction=system_prompt,
                 temperature=temperature,
@@ -223,6 +234,7 @@ class GeminiProvider(AIProvider):
                 response_mime_type="application/json",
                 response_schema=response_schema,
                 thinking_config=types.ThinkingConfig(thinking_budget=cur_budget),
+                http_options=types.HttpOptions(api_version="v1beta", timeout=req_timeout_ms),
             )
 
             response, used_model = await self._call_with_retry_and_fallback(

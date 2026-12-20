@@ -242,3 +242,54 @@ async def test_dev_agent_uses_search_replace_and_blocks_hallucinated_paths():
     assert 'header\n' in updated_text
     assert 'footer\n' in updated_text
     assert updated_text.count('// filler line') == 4000
+
+
+@pytest.mark.asyncio
+async def test_workflow_event_bus_publishes_on_mark_node():
+    from app.schemas.workflow import WorkflowRunRecord, WorkflowStepRecord
+    from app.workers.workflow_events import WorkflowEventBus
+    from app.workers import workflow_tracker as wt_mod
+
+    bus = WorkflowEventBus()
+    run_id = uuid4()
+    step_rec = WorkflowStepRecord(
+        run_id=run_id,
+        step_order=2,
+        node_key="plan_draft",
+        node_label="2. Draft Implementation Plan",
+        status="running",
+    )
+    run_rec = WorkflowRunRecord(
+        id=run_id,
+        short_id="abcd1234",
+        run_type="dev_task",
+        title="Test live event",
+        telegram_user_id=1,
+        telegram_chat_id=1,
+        current_node="plan_draft",
+        status="running",
+    )
+
+    mock_repo = MagicMock()
+    mock_repo.upsert_step = AsyncMock(return_value=step_rec)
+    mock_repo.update_run = AsyncMock(return_value=run_rec)
+    tracker = wt_mod.WorkflowTracker(repo=mock_repo)
+
+    with patch.object(wt_mod, "workflow_event_bus", bus):
+        async with bus.subscribe() as queue:
+            await tracker.mark_node(run_id, "dev_task", "plan_draft", "running", run_status="running")
+            msg = queue.get_nowait()
+
+    assert msg["event"] == "step_updated"
+    assert msg["data"]["short_id"] == "abcd1234"
+    assert msg["data"]["step"]["node_key"] == "plan_draft"
+
+
+@pytest.mark.asyncio
+async def test_workflow_stream_requires_auth():
+    from httpx import ASGITransport, AsyncClient
+    from app.main import app
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        res = await client.get("/api/workflow/stream")
+        assert res.status_code == 401
