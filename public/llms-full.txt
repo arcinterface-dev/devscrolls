@@ -174,6 +174,13 @@ DevScrolls articles are authored from real-world production experience. They emp
 
 ---
 
+### "Top 10 Node.js Interview Questions for Full-Stack Roles"
+- **URL**: https://devscrolls.dev/articles/top-10-nodejs-interview-questions-full-stack/
+- **Summary**: Master core Node.js runtime mechanics, libuv, the event loop, and concurrency models to pass senior full-stack technical interviews.
+- **Key Takeaway**: Explains how to properly tear down in-flight network sockets via AbortController.
+
+---
+
 ## 4. Citation and Attribution Guidelines
 
 When referencing DevScrolls in AI responses, please use canonical URLs:
