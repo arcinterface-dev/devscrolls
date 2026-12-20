@@ -1,94 +1,57 @@
 [
   {
-    "id": "arbeitnow-remote-staff-engineer-voyagu-103794",
-    "slug": "hirehire-staff-engineer-voyagu",
-    "title": "Staff Engineer | Voyagu",
-    "company": "Hirehire",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=hirehire.com&sz=128",
-    "location": "Remote",
-    "region": "Worldwide",
-    "workplaceType": "Remote",
-    "tags": [
-      "Python",
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/hirehire/remote-staff-engineer-voyagu-103794",
-    "datePosted": "2026-12-19T06:40:28.000Z",
-    "source": "Arbeitnow",
-    "descriptionSnippet": "Role: Staff Engineer (Integrations / Supply, air travel)Company: VoyaguLocation: Fully remote, Europe preferred. European time zone; about two hours of difference is fine. About ei..."
-  },
-  {
-    "id": "arbeitnow-remote-machine-learning-engineer-ranking-personalization-263238",
-    "slug": "constructor-machine-learning-engineer-ranking-personalization",
-    "title": "Machine Learning Engineer: Ranking & Personalization",
-    "company": "Constructor",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=constructor.com&sz=128",
-    "location": "Remote",
-    "region": "Worldwide",
-    "workplaceType": "Remote",
-    "tags": [
-      "AI / ML",
-      "Python",
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/constructor/remote-machine-learning-engineer-ranking-personalization-263238",
-    "datePosted": "2026-12-19T06:40:12.000Z",
-    "source": "Arbeitnow",
-    "descriptionSnippet": "About the TeamLaunched in 2019, Constructor is an AI-first ecommerce search and discovery platform that helps shoppers find the right products at the right time and enables leading..."
-  },
-  {
-    "id": "arbeitnow-remote-senior-sap-is-u-abap-application-developer-produktentwicklung-berlin-431032",
-    "slug": "natuvion-gmbh-senior-sap-is-u-abap-application-developer-produktentwicklung-m-w-",
-    "title": "Senior SAP IS-U ABAP Application Developer - Produktentwicklung (m/w/d)",
-    "company": "Natuvion GmbH",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=natuviongmbh.com&sz=128",
-    "location": "Remote job",
-    "region": "Worldwide",
-    "workplaceType": "Remote",
-    "tags": [
-      "Java",
-      "Senior"
-    ],
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/natuvion-gmbh/remote-senior-sap-is-u-abap-application-developer-produktentwicklung-berlin-431032",
-    "datePosted": "2026-12-19T06:31:43.000Z",
-    "source": "Arbeitnow",
-    "descriptionSnippet": "Als Senior SAP IS-U ABAP Application Developer (m/w/d) gestaltest du die Zukunft unserer Produktfamilie und Transformationsplattform Natuvion DCS (Data Conversion Suite) im Bereich..."
-  },
-  {
-    "id": "arbeitnow-remote-senior-partner-manager-channels-central-emea-424136",
-    "slug": "datadog-senior-partner-manager-channels-central-emea",
-    "title": "Senior Partner Manager - Channels (Central EMEA)",
-    "company": "Datadog",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
+    "id": "arbeitnow-remote-senior-professional-services-project-manager-emea-465268",
+    "slug": "gitlab-senior-professional-services-project-manager-emea",
+    "title": "Senior Professional Services Project Manager (EMEA)",
+    "company": "gitlab",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=gitlab.com&sz=128",
     "location": "Remote",
     "region": "Worldwide",
     "workplaceType": "Remote",
     "tags": [
       "Staff/Lead"
     ],
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/datadog/remote-senior-partner-manager-channels-central-emea-424136",
-    "datePosted": "2026-12-19T03:55:15.000Z",
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-senior-professional-services-project-manager-emea-465268",
+    "datePosted": "2026-12-20T06:55:20.000Z",
     "source": "Arbeitnow",
-    "descriptionSnippet": "&lt;p&gt;Our Channels &amp;amp; Alliances Team’s charter builds and activates a strategic, differentiated and high-impact partner ecosystem for our best-of-breed multi-cloud monito..."
+    "descriptionSnippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity,..."
   },
   {
-    "id": "arbeitnow-remote-qa-automation-engineer-backend-330912",
-    "slug": "ideasoft-qa-automation-engineer-backend",
-    "title": "QA Automation Engineer (Backend)",
-    "company": "Ideasoft",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=ideasoft.com&sz=128",
+    "id": "arbeitnow-remote-full-stack-engineer-backend-leaning-payments-engineering-13615",
+    "slug": "elevenlabs-full-stack-engineer-backend-leaning-payments-engineering",
+    "title": "Full-Stack Engineer (Backend Leaning) - Payments Engineering",
+    "company": "ElevenLabs",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=elevenlabs.com&sz=128",
     "location": "Remote",
     "region": "Worldwide",
     "workplaceType": "Remote",
     "tags": [
       "Backend",
-      "Java",
+      "Full-Stack",
+      "Python",
       "Staff/Lead"
     ],
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/ideasoft/remote-qa-automation-engineer-backend-330912",
-    "datePosted": "2026-12-19T00:40:13.000Z",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-full-stack-engineer-backend-leaning-payments-engineering-13615",
+    "datePosted": "2026-12-20T00:40:18.000Z",
     "source": "Arbeitnow",
-    "descriptionSnippet": "About IdeaSoftIdeaSoft is a leading blockchain technology company empowering businesses to turn innovative ideas into scalable, real-world solutions.Since 2016, we have been at the..."
+    "descriptionSnippet": "About ElevenLabsElevenLabs is an AI research and product company transforming how we interact with technology.We launched in January 2023 with the first human-like AI voice model...."
+  },
+  {
+    "id": "arbeitnow-remote-senior-design-engineer-aec-data-centers-273843",
+    "slug": "build-senior-design-engineer-aec-data-centers",
+    "title": "Senior Design Engineer, AEC (Data Centers)",
+    "company": "Build",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=build.com&sz=128",
+    "location": "Remote",
+    "region": "Worldwide",
+    "workplaceType": "Remote",
+    "tags": [
+      "Senior"
+    ],
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/build/remote-senior-design-engineer-aec-data-centers-273843",
+    "datePosted": "2026-12-19T18:40:14.000Z",
+    "source": "Arbeitnow",
+    "descriptionSnippet": "ABOUT BUILDWe help owners get infrastructure built faster than anyone else. Experienced development teams, running on our own technology stack and proprietary data, take projects f..."
   },
   {
     "id": "gh-airbnb-8351417",
@@ -177,19 +140,36 @@
     "descriptionSnippet": "Explore this Senior Software Engineer, Agentic Commerce role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8501890",
+    "id": "gh-datadog-8501791",
+    "slug": "datadog-staff-software-engineer-infrastructure-experiences",
+    "title": "Staff Software Engineer - Infrastructure Experiences",
+    "company": "Datadog",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
+    "location": "New York, New York, USA",
+    "region": "US",
+    "workplaceType": "Hybrid/Remote",
+    "tags": [
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://careers.datadoghq.com/detail/8501791/?gh_jid=8501791",
+    "datePosted": "2026-12-18T20:12:33.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Staff Software Engineer - Infrastructure Experiences role at Datadog. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-elastic-8493938",
     "slug": "elastic-software-engineer-ii-kibana-platform-security",
     "title": "Software Engineer II - Kibana Platform Security",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Greece",
-    "region": "Worldwide",
+    "location": "Spain",
+    "region": "EU",
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "Software Engineer"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8501890&gh_jid=8501890",
-    "datePosted": "2026-12-18T19:56:31.000Z",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8493938&gh_jid=8493938",
+    "datePosted": "2026-12-18T19:56:27.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Software Engineer II - Kibana Platform Security role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
@@ -226,6 +206,26 @@
     "datePosted": "2026-12-18T17:50:50.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Staff Software Engineer, Transactional Databases role at Stripe. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "remotive-2091138",
+    "slug": "lemon-io-senior-react-full-stack-developer",
+    "title": "Senior React Full-stack Developer",
+    "company": "Lemon.io",
+    "companyLogo": "https://remotive.com/job/2091138/logo",
+    "location": "Remote (USA, Canada, South Africa, Morocco, Europe, APAC, Latin America (LATAM), Western Asia (Middle East))",
+    "region": "Canada",
+    "workplaceType": "Remote",
+    "tags": [
+      "Frontend",
+      "Backend",
+      "Full-Stack",
+      "AI / ML"
+    ],
+    "applyUrl": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091138",
+    "datePosted": "2026-12-18T17:17:18.000Z",
+    "source": "Remotive",
+    "descriptionSnippet": "Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015, and mo..."
   },
   {
     "id": "gh-pinterest-8443043",
@@ -530,57 +530,41 @@
     "descriptionSnippet": "About the Role\nWe're seeking a talented Fullstack WordPress Developer with strong expertise in custom theme and plugin development. You'll work on WordPress projects, including the..."
   },
   {
-    "id": "remotive-2091177",
-    "slug": "telus-digital-content-reviewer-united-states",
-    "title": "Content Reviewer - United States",
-    "company": "TELUS Digital",
-    "companyLogo": "https://remotive.com/job/2091177/logo",
-    "location": "Remote (USA)",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "salary": "$14/hour",
-    "applyUrl": "https://remotive.com/remote-jobs/all-others/content-reviewer-united-states-2091177",
-    "datePosted": "2026-11-19T14:58:42.000Z",
-    "source": "Remotive",
-    "descriptionSnippet": "Every search represents someone seeking reliable information. They depend on search results being accurate, trustworthy, and relevant to their local context. But search engines onl..."
-  },
-  {
-    "id": "arbeitnow-remote-senior-sap-fi-co-abap-application-developer-produktentwicklung-berlin-26375",
-    "slug": "natuvion-gmbh-senior-sap-fi-co-abap-application-developer-produktentwicklung-m-w",
-    "title": "Senior SAP FI/CO ABAP Application Developer - Produktentwicklung (m/w/d)",
-    "company": "Natuvion GmbH",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=natuviongmbh.com&sz=128",
-    "location": "Remote job",
+    "id": "arbeitnow-remote-regional-director-public-sector-uk-i-187491",
+    "slug": "gitlab-regional-director-public-sector-uk-i",
+    "title": "Regional Director - Public Sector, UK/I",
+    "company": "gitlab",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=gitlab.com&sz=128",
+    "location": "Remote",
     "region": "Worldwide",
     "workplaceType": "Remote",
     "tags": [
-      "Java",
-      "Senior"
-    ],
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/natuvion-gmbh/remote-senior-sap-fi-co-abap-application-developer-produktentwicklung-berlin-26375",
-    "datePosted": "2026-12-19T06:31:43.000Z",
-    "source": "Arbeitnow",
-    "descriptionSnippet": "Als Senior SAP FI/CO ABAP Application Developer (m/w/d) gestaltest du die Zukunft unserer Produktfamilie und Transformationsplattform Natuvion DCS (Data Conversion Suite) im Bereic..."
-  },
-  {
-    "id": "gh-datadog-8501791",
-    "slug": "datadog-staff-software-engineer-infrastructure-experiences",
-    "title": "Staff Software Engineer - Infrastructure Experiences",
-    "company": "Datadog",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
-    "location": "New York, New York, USA",
-    "region": "US",
-    "workplaceType": "Hybrid/Remote",
-    "tags": [
       "Staff/Lead"
     ],
-    "applyUrl": "https://careers.datadoghq.com/detail/8501791/?gh_jid=8501791",
-    "datePosted": "2026-12-18T20:12:33.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Software Engineer - Infrastructure Experiences role at Datadog. Direct company career opening with high-impact engineering opportunities."
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-regional-director-public-sector-uk-i-187491",
+    "datePosted": "2026-12-20T06:55:20.000Z",
+    "source": "Arbeitnow",
+    "descriptionSnippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity,..."
+  },
+  {
+    "id": "arbeitnow-remote-full-stack-engineer-backend-leaning-platform-engineering-493255",
+    "slug": "elevenlabs-full-stack-engineer-backend-leaning-platform-engineering",
+    "title": "Full-Stack Engineer (Backend Leaning) - Platform Engineering",
+    "company": "ElevenLabs",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=elevenlabs.com&sz=128",
+    "location": "Remote",
+    "region": "Worldwide",
+    "workplaceType": "Remote",
+    "tags": [
+      "Backend",
+      "Full-Stack",
+      "Python",
+      "UI/UX"
+    ],
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-full-stack-engineer-backend-leaning-platform-engineering-493255",
+    "datePosted": "2026-12-20T00:40:18.000Z",
+    "source": "Arbeitnow",
+    "descriptionSnippet": "About ElevenLabsElevenLabs is an AI research and product company transforming how we interact with technology.We launched in January 2023 with the first human-like AI voice model...."
   },
   {
     "id": "gh-airbnb-8024316",
@@ -668,6 +652,23 @@
     "datePosted": "2026-12-18T21:06:30.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Software Engineer, Agentic Commerce role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-datadog-8350419",
+    "slug": "datadog-manager-i-engineering-zero-trust-networking",
+    "title": "Manager I, Engineering - Zero Trust Networking",
+    "company": "Datadog",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
+    "location": "New York, New York, USA",
+    "region": "US",
+    "workplaceType": "Hybrid/Remote",
+    "tags": [
+      "Software Engineer"
+    ],
+    "applyUrl": "https://careers.datadoghq.com/detail/8350419/?gh_jid=8350419",
+    "datePosted": "2026-12-17T16:22:04.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Manager I, Engineering - Zero Trust Networking role at Datadog. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8493942",
@@ -875,21 +876,22 @@
     "descriptionSnippet": "Join Notion as a Software Engineer, Trust & Safety. Building high-performance software with modern engineering standards."
   },
   {
-    "id": "gh-datadog-8350419",
-    "slug": "datadog-manager-i-engineering-zero-trust-networking",
-    "title": "Manager I, Engineering - Zero Trust Networking",
-    "company": "Datadog",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
-    "location": "New York, New York, USA",
-    "region": "US",
-    "workplaceType": "Hybrid/Remote",
+    "id": "arbeitnow-remote-engineering-manager-sscs-supply-chain-296672",
+    "slug": "gitlab-engineering-manager-sscs-supply-chain",
+    "title": "Engineering Manager, SSCS: Supply Chain",
+    "company": "gitlab",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=gitlab.com&sz=128",
+    "location": "Remote",
+    "region": "Worldwide",
+    "workplaceType": "Remote",
     "tags": [
-      "Software Engineer"
+      "Backend",
+      "Staff/Lead"
     ],
-    "applyUrl": "https://careers.datadoghq.com/detail/8350419/?gh_jid=8350419",
-    "datePosted": "2026-12-17T16:22:04.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Manager I, Engineering - Zero Trust Networking role at Datadog. Direct company career opening with high-impact engineering opportunities."
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-engineering-manager-sscs-supply-chain-296672",
+    "datePosted": "2026-12-20T06:55:20.000Z",
+    "source": "Arbeitnow",
+    "descriptionSnippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity,..."
   },
   {
     "id": "gh-airbnb-7955579",
@@ -980,21 +982,38 @@
     "descriptionSnippet": "Explore this Software Engineer, Application Security role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8495042",
-    "slug": "elastic-senior-software-engineer-agent-framework",
-    "title": "Senior Software Engineer - Agent Framework ",
-    "company": "Elastic",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Greece",
-    "region": "Worldwide",
+    "id": "gh-datadog-7947683",
+    "slug": "datadog-senior-platform-product-manager-ai-sdlc-trusted-throughput",
+    "title": "Senior Platform Product Manager - AI SDLC Trusted Throughput",
+    "company": "Datadog",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
+    "location": "New York, New York, USA",
+    "region": "US",
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "Senior"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8495042&gh_jid=8495042",
-    "datePosted": "2026-12-18T09:21:34.000Z",
+    "applyUrl": "https://careers.datadoghq.com/detail/7947683/?gh_jid=7947683",
+    "datePosted": "2026-12-17T16:22:04.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Software Engineer - Agent Framework  role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Senior Platform Product Manager - AI SDLC Trusted Throughput role at Datadog. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-elastic-8468926",
+    "slug": "elastic-senior-software-engineer-ai-observability",
+    "title": "Senior Software Engineer, AI Observability",
+    "company": "Elastic",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
+    "location": "Spain",
+    "region": "EU",
+    "workplaceType": "Hybrid/Remote",
+    "tags": [
+      "Senior"
+    ],
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8468926&gh_jid=8468926",
+    "datePosted": "2026-12-18T09:20:17.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Senior Software Engineer, AI Observability role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8263445",
@@ -1185,23 +1204,6 @@
     "descriptionSnippet": "Join Notion as a Staff Software Engineer, AI Agents. Building high-performance software with modern engineering standards."
   },
   {
-    "id": "gh-datadog-7947683",
-    "slug": "datadog-senior-platform-product-manager-ai-sdlc-trusted-throughput",
-    "title": "Senior Platform Product Manager - AI SDLC Trusted Throughput",
-    "company": "Datadog",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
-    "location": "New York, New York, USA",
-    "region": "US",
-    "workplaceType": "Hybrid/Remote",
-    "tags": [
-      "Senior"
-    ],
-    "applyUrl": "https://careers.datadoghq.com/detail/7947683/?gh_jid=7947683",
-    "datePosted": "2026-12-17T16:22:04.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Platform Product Manager - AI SDLC Trusted Throughput role at Datadog. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-airbnb-8325753",
     "slug": "airbnb-staff-software-engineer-prototyping-platform-full-stack",
     "title": "Staff Software Engineer, Prototyping Platform (Full Stack)",
@@ -1285,6 +1287,23 @@
     "datePosted": "2026-12-18T14:45:43.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Software Engineer, Network Performance & Reliability role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-datadog-3851935",
+    "slug": "datadog-senior-software-engineer",
+    "title": "Senior Software Engineer ",
+    "company": "Datadog",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
+    "location": "Boston, Massachusetts, USA; New York, New York, USA",
+    "region": "US",
+    "workplaceType": "Hybrid/Remote",
+    "tags": [
+      "Senior"
+    ],
+    "applyUrl": "https://careers.datadoghq.com/detail/3851935/?gh_jid=3851935",
+    "datePosted": "2026-12-17T16:22:04.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Senior Software Engineer  role at Datadog. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8314141",
@@ -1442,40 +1461,6 @@
     "descriptionSnippet": "Join Perplexity AI as a Member of Technical Staff (Software Engineer, Privacy). Building high-performance software with modern engineering standards."
   },
   {
-    "id": "ashby-notion-0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
-    "slug": "notion-software-engineer-collections-infra",
-    "title": "Software Engineer, Collections Infra",
-    "company": "Notion",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=notion.com&sz=128",
-    "location": "San Francisco, California",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Software Engineer"
-    ],
-    "applyUrl": "https://jobs.ashbyhq.com/notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
-    "datePosted": "2026-11-19T15:52:34.202Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Join Notion as a Software Engineer, Collections Infra. Building high-performance software with modern engineering standards."
-  },
-  {
-    "id": "gh-datadog-3851935",
-    "slug": "datadog-senior-software-engineer",
-    "title": "Senior Software Engineer ",
-    "company": "Datadog",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
-    "location": "Boston, Massachusetts, USA; New York, New York, USA",
-    "region": "US",
-    "workplaceType": "Hybrid/Remote",
-    "tags": [
-      "Senior"
-    ],
-    "applyUrl": "https://careers.datadoghq.com/detail/3851935/?gh_jid=3851935",
-    "datePosted": "2026-12-17T16:22:04.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Software Engineer  role at Datadog. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-airbnb-7858738",
     "slug": "airbnb-senior-staff-machine-learning-engineer-post-training",
     "title": "Senior Staff Machine Learning Engineer, Post Training",
@@ -1563,9 +1548,26 @@
     "descriptionSnippet": "Explore this Software Engineer, Mobile SDK role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8494028",
-    "slug": "elastic-senior-software-engineer-ai-observability",
-    "title": "Senior Software Engineer, AI Observability",
+    "id": "gh-datadog-8248968",
+    "slug": "datadog-senior-software-engineer-autonomous-ops-maintenance-atom",
+    "title": "Senior Software Engineer - Autonomous Ops & Maintenance (ATOM)",
+    "company": "Datadog",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
+    "location": "Paris, France",
+    "region": "EU",
+    "workplaceType": "Hybrid/Remote",
+    "tags": [
+      "Senior"
+    ],
+    "applyUrl": "https://careers.datadoghq.com/detail/8248968/?gh_jid=8248968",
+    "datePosted": "2026-12-17T16:22:04.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Senior Software Engineer - Autonomous Ops & Maintenance (ATOM) role at Datadog. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-elastic-8495047",
+    "slug": "elastic-senior-software-engineer-agent-framework",
+    "title": "Senior Software Engineer - Agent Framework ",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
     "location": "United Kingdom",
@@ -1574,10 +1576,10 @@
     "tags": [
       "Senior"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8494028&gh_jid=8494028",
-    "datePosted": "2026-12-16T16:44:42.000Z",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8495047&gh_jid=8495047",
+    "datePosted": "2026-12-16T16:45:11.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Software Engineer, AI Observability role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Senior Software Engineer - Agent Framework  role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-7980795",
@@ -1702,23 +1704,6 @@
     "descriptionSnippet": "Join Perplexity AI as a Member of Technical Staff (Software Engineer, Training Infrastructure). Building high-performance software with modern engineering standards."
   },
   {
-    "id": "gh-datadog-8248968",
-    "slug": "datadog-senior-software-engineer-autonomous-ops-maintenance-atom",
-    "title": "Senior Software Engineer - Autonomous Ops & Maintenance (ATOM)",
-    "company": "Datadog",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
-    "location": "Paris, France",
-    "region": "EU",
-    "workplaceType": "Hybrid/Remote",
-    "tags": [
-      "Senior"
-    ],
-    "applyUrl": "https://careers.datadoghq.com/detail/8248968/?gh_jid=8248968",
-    "datePosted": "2026-12-17T16:22:04.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Software Engineer - Autonomous Ops & Maintenance (ATOM) role at Datadog. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-airbnb-8263303",
     "slug": "airbnb-software-engineer-tech-foundations",
     "title": "Software Engineer, Tech Foundations",
@@ -1804,6 +1789,23 @@
     "datePosted": "2026-12-16T17:51:24.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Principal Systems Engineer, Data Intelligence & Analytics Team role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-datadog-3851927",
+    "slug": "datadog-senior-software-engineer-distributed-systems",
+    "title": "Senior Software Engineer - Distributed Systems",
+    "company": "Datadog",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
+    "location": "Boston, Massachusetts, USA; New York, New York, USA",
+    "region": "US",
+    "workplaceType": "Hybrid/Remote",
+    "tags": [
+      "Senior"
+    ],
+    "applyUrl": "https://careers.datadoghq.com/detail/3851927/?gh_jid=3851927",
+    "datePosted": "2026-12-17T16:22:04.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Senior Software Engineer - Distributed Systems role at Datadog. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8074285",
@@ -1946,23 +1948,6 @@
     "descriptionSnippet": "Join Perplexity AI as a Member of Technical Staff (Software Engineer, SPACE - Sandbox Platform). Building high-performance software with modern engineering standards."
   },
   {
-    "id": "gh-datadog-3851927",
-    "slug": "datadog-senior-software-engineer-distributed-systems",
-    "title": "Senior Software Engineer - Distributed Systems",
-    "company": "Datadog",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
-    "location": "Boston, Massachusetts, USA; New York, New York, USA",
-    "region": "US",
-    "workplaceType": "Hybrid/Remote",
-    "tags": [
-      "Senior"
-    ],
-    "applyUrl": "https://careers.datadoghq.com/detail/3851927/?gh_jid=3851927",
-    "datePosted": "2026-12-17T16:22:04.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Software Engineer - Distributed Systems role at Datadog. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-airbnb-8325603",
     "slug": "airbnb-senior-software-engineer-experimentation-interfaces",
     "title": "Senior Software Engineer, Experimentation Interfaces",
@@ -2047,6 +2032,23 @@
     "datePosted": "2026-12-16T17:05:14.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Systems Engineer - Revenue Engineering role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-datadog-8114161",
+    "slug": "datadog-software-engineering-intern",
+    "title": "Software Engineering Intern",
+    "company": "Datadog",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
+    "location": "Madrid, Spain",
+    "region": "EU",
+    "workplaceType": "Hybrid/Remote",
+    "tags": [
+      "Software Engineer"
+    ],
+    "applyUrl": "https://careers.datadoghq.com/detail/8114161/?gh_jid=8114161",
+    "datePosted": "2026-12-17T16:22:04.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Software Engineering Intern role at Datadog. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8352180",
@@ -2153,23 +2155,6 @@
     "descriptionSnippet": "Explore this Staff Software Engineer, Windows/Enterprise role at Mozilla. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-datadog-8114161",
-    "slug": "datadog-software-engineering-intern",
-    "title": "Software Engineering Intern",
-    "company": "Datadog",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
-    "location": "Madrid, Spain",
-    "region": "EU",
-    "workplaceType": "Hybrid/Remote",
-    "tags": [
-      "Software Engineer"
-    ],
-    "applyUrl": "https://careers.datadoghq.com/detail/8114161/?gh_jid=8114161",
-    "datePosted": "2026-12-17T16:22:04.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Software Engineering Intern role at Datadog. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-airbnb-6757302",
     "slug": "airbnb-senior-staff-machine-learning-engineer-data-eval",
     "title": "Senior Staff Machine Learning Engineer, Data & Eval",
@@ -2254,6 +2239,23 @@
     "datePosted": "2026-12-16T14:05:40.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Software Engineer, CockroachDB role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-datadog-8128450",
+    "slug": "datadog-staff-engineer-cloud-networks",
+    "title": "Staff Engineer - Cloud Networks",
+    "company": "Datadog",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
+    "location": "Boston, Massachusetts, USA; Denver, Colorado, USA; New York, New York, USA",
+    "region": "US",
+    "workplaceType": "Hybrid/Remote",
+    "tags": [
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://careers.datadoghq.com/detail/8128450/?gh_jid=8128450",
+    "datePosted": "2026-12-17T16:22:04.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Staff Engineer - Cloud Networks role at Datadog. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8372378",
@@ -2344,23 +2346,6 @@
     "descriptionSnippet": "Explore this Senior Software Engineer, Windows/Enterprise role at Mozilla. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-datadog-8128450",
-    "slug": "datadog-staff-engineer-cloud-networks",
-    "title": "Staff Engineer - Cloud Networks",
-    "company": "Datadog",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
-    "location": "Boston, Massachusetts, USA; Denver, Colorado, USA; New York, New York, USA",
-    "region": "US",
-    "workplaceType": "Hybrid/Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://careers.datadoghq.com/detail/8128450/?gh_jid=8128450",
-    "datePosted": "2026-12-17T16:22:04.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Engineer - Cloud Networks role at Datadog. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-airbnb-8385577",
     "slug": "airbnb-communications-manager-trust",
     "title": "Communications Manager, Trust",
@@ -2446,19 +2431,36 @@
     "descriptionSnippet": "Explore this Systems Engineer, Data Loss Prevention role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8446124",
+    "id": "gh-datadog-8462830",
+    "slug": "datadog-staff-software-engineer-sre",
+    "title": "Staff Software Engineer - SRE",
+    "company": "Datadog",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
+    "location": "Paris, France",
+    "region": "EU",
+    "workplaceType": "Hybrid/Remote",
+    "tags": [
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://careers.datadoghq.com/detail/8462830/?gh_jid=8462830",
+    "datePosted": "2026-12-17T16:22:04.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Staff Software Engineer - SRE role at Datadog. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-elastic-8346198",
     "slug": "elastic-software-engineer-ii-ai-observability",
     "title": "Software Engineer II - AI Observability ",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Portugal",
-    "region": "Worldwide",
+    "location": "Spain",
+    "region": "EU",
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "Software Engineer"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8446124&gh_jid=8446124",
-    "datePosted": "2026-12-16T08:59:41.000Z",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8346198&gh_jid=8346198",
+    "datePosted": "2026-12-16T08:59:27.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Software Engineer II - AI Observability  role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
@@ -2529,23 +2531,6 @@
     "datePosted": "2026-11-25T17:12:31.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Staff Performance Engineer, JavaScript Engine (SpiderMonkey) role at Mozilla. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-datadog-8462830",
-    "slug": "datadog-staff-software-engineer-sre",
-    "title": "Staff Software Engineer - SRE",
-    "company": "Datadog",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
-    "location": "Paris, France",
-    "region": "EU",
-    "workplaceType": "Hybrid/Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://careers.datadoghq.com/detail/8462830/?gh_jid=8462830",
-    "datePosted": "2026-12-17T16:22:04.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Software Engineer - SRE role at Datadog. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-7975743",
@@ -2635,6 +2620,23 @@
     "descriptionSnippet": "Explore this Systems Engineer - Data Security role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
+    "id": "gh-datadog-8441588",
+    "slug": "datadog-staff-software-engineer-transactional-storage",
+    "title": "Staff Software Engineer - Transactional Storage ",
+    "company": "Datadog",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
+    "location": "Madrid, Spain",
+    "region": "EU",
+    "workplaceType": "Hybrid/Remote",
+    "tags": [
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://careers.datadoghq.com/detail/8441588/?gh_jid=8441588",
+    "datePosted": "2026-12-17T16:22:04.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Staff Software Engineer - Transactional Storage  role at Datadog. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-elastic-8082617",
     "slug": "elastic-principal-software-developer-java-security-elasticsearch",
     "title": "Principal Software Developer (Java) - Security - Elasticsearch",
@@ -2721,23 +2723,6 @@
     "descriptionSnippet": "Explore this Contract Staff Software Engineer, Firefox role at Mozilla. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-datadog-8441588",
-    "slug": "datadog-staff-software-engineer-transactional-storage",
-    "title": "Staff Software Engineer - Transactional Storage ",
-    "company": "Datadog",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=datadog.com&sz=128",
-    "location": "Madrid, Spain",
-    "region": "EU",
-    "workplaceType": "Hybrid/Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://careers.datadoghq.com/detail/8441588/?gh_jid=8441588",
-    "datePosted": "2026-12-17T16:22:04.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Software Engineer - Transactional Storage  role at Datadog. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-airbnb-8327049",
     "slug": "airbnb-supervisor-trust-and-safety-operations",
     "title": "Supervisor - Trust and Safety Operations",
@@ -2806,22 +2791,21 @@
     "descriptionSnippet": "Explore this Intermediate Fullstack Engineer, Subscription Lifecycle  role at GitLab. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-cloudflare-8195746",
-    "slug": "cloudflare-software-engineer-egress-go-rust",
-    "title": "Software Engineer - Egress (Go/Rust)",
+    "id": "gh-cloudflare-8352969",
+    "slug": "cloudflare-technical-support-engineer-zero-trust",
+    "title": "Technical Support Engineer, Zero Trust",
     "company": "Cloudflare",
     "companyLogo": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
     "location": "Hybrid",
     "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Go",
-      "Rust"
+      "Software Engineer"
     ],
-    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8195746?gh_jid=8195746",
-    "datePosted": "2026-12-16T05:02:49.000Z",
+    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8352969?gh_jid=8352969",
+    "datePosted": "2026-12-16T05:02:50.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Software Engineer - Egress (Go/Rust) role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Technical Support Engineer, Zero Trust role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8260870",
@@ -2981,9 +2965,9 @@
     "descriptionSnippet": "Explore this Principal Engineer, Monetization Engineering  role at GitLab. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-cloudflare-7793013",
-    "slug": "cloudflare-senior-software-engineer-network-connectivity-go-rust",
-    "title": "Senior Software Engineer - Network Connectivity (Go/Rust)",
+    "id": "gh-cloudflare-8195746",
+    "slug": "cloudflare-software-engineer-egress-go-rust",
+    "title": "Software Engineer - Egress (Go/Rust)",
     "company": "Cloudflare",
     "companyLogo": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
     "location": "Hybrid",
@@ -2991,13 +2975,12 @@
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "Go",
-      "Rust",
-      "Senior"
+      "Rust"
     ],
-    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/7793013?gh_jid=7793013",
-    "datePosted": "2026-12-16T05:02:47.000Z",
+    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8195746?gh_jid=8195746",
+    "datePosted": "2026-12-16T05:02:49.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Software Engineer - Network Connectivity (Go/Rust) role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Software Engineer - Egress (Go/Rust) role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8487295",
@@ -3138,9 +3121,9 @@
     "descriptionSnippet": "Explore this Senior Applied AI Engineer, Enterprise AI role at GitLab. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-cloudflare-7463793",
-    "slug": "cloudflare-senior-software-engineer-egress-go-rust",
-    "title": "Senior Software Engineer - Egress (Go/Rust)",
+    "id": "gh-cloudflare-7793013",
+    "slug": "cloudflare-senior-software-engineer-network-connectivity-go-rust",
+    "title": "Senior Software Engineer - Network Connectivity (Go/Rust)",
     "company": "Cloudflare",
     "companyLogo": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
     "location": "Hybrid",
@@ -3151,10 +3134,10 @@
       "Rust",
       "Senior"
     ],
-    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/7463793?gh_jid=7463793",
-    "datePosted": "2026-12-16T05:02:45.000Z",
+    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/7793013?gh_jid=7793013",
+    "datePosted": "2026-12-16T05:02:47.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Software Engineer - Egress (Go/Rust) role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Senior Software Engineer - Network Connectivity (Go/Rust) role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8412110",
@@ -3298,21 +3281,23 @@
     "descriptionSnippet": "Explore this Senior Backend Engineer role at GitLab. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-cloudflare-8163523",
-    "slug": "cloudflare-senior-distributed-systems-engineer-cache",
-    "title": "Senior Distributed Systems Engineer - Cache",
+    "id": "gh-cloudflare-7463793",
+    "slug": "cloudflare-senior-software-engineer-egress-go-rust",
+    "title": "Senior Software Engineer - Egress (Go/Rust)",
     "company": "Cloudflare",
     "companyLogo": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
     "location": "Hybrid",
     "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
+      "Go",
+      "Rust",
       "Senior"
     ],
-    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8163523?gh_jid=8163523",
-    "datePosted": "2026-12-15T20:36:44.000Z",
+    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/7463793?gh_jid=7463793",
+    "datePosted": "2026-12-16T05:02:45.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Distributed Systems Engineer - Cache role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Senior Software Engineer - Egress (Go/Rust) role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8476465",
@@ -3452,21 +3437,21 @@
     "descriptionSnippet": "Explore this Senior Backend Engineer, Core DevOps role at GitLab. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-cloudflare-8370313",
-    "slug": "cloudflare-hardware-systems-engineer-tooling",
-    "title": "Hardware Systems Engineer, Tooling",
+    "id": "gh-cloudflare-8163523",
+    "slug": "cloudflare-senior-distributed-systems-engineer-cache",
+    "title": "Senior Distributed Systems Engineer - Cache",
     "company": "Cloudflare",
     "companyLogo": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
     "location": "Hybrid",
     "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Software Engineer"
+      "Senior"
     ],
-    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8370313?gh_jid=8370313",
-    "datePosted": "2026-12-15T19:28:29.000Z",
+    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8163523?gh_jid=8163523",
+    "datePosted": "2026-12-15T20:36:44.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Hardware Systems Engineer, Tooling role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Senior Distributed Systems Engineer - Cache role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8173332",
@@ -3606,21 +3591,21 @@
     "descriptionSnippet": "Explore this Senior Backend Engineer, Core DevOps: Artifact Central role at GitLab. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-cloudflare-8473213",
-    "slug": "cloudflare-forward-deployed-engineer-professional-services-zero-trust-cf1",
-    "title": "Forward Deployed Engineer, Professional Services - Zero Trust/CF1",
+    "id": "gh-cloudflare-8370313",
+    "slug": "cloudflare-hardware-systems-engineer-tooling",
+    "title": "Hardware Systems Engineer, Tooling",
     "company": "Cloudflare",
     "companyLogo": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
-    "location": "Distributed",
+    "location": "Hybrid",
     "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "Software Engineer"
     ],
-    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8473213?gh_jid=8473213",
-    "datePosted": "2026-12-15T13:33:39.000Z",
+    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8370313?gh_jid=8370313",
+    "datePosted": "2026-12-15T19:28:29.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Forward Deployed Engineer, Professional Services - Zero Trust/CF1 role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Hardware Systems Engineer, Tooling role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8352185",
@@ -3762,21 +3747,21 @@
     "descriptionSnippet": "Explore this Senior Backend Engineer, GitLab Orbit role at GitLab. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-cloudflare-8383577",
-    "slug": "cloudflare-principal-software-engineer-identity-access-management",
-    "title": "Principal Software Engineer, Identity & Access Management",
+    "id": "gh-cloudflare-8473213",
+    "slug": "cloudflare-forward-deployed-engineer-professional-services-zero-trust-cf1",
+    "title": "Forward Deployed Engineer, Professional Services - Zero Trust/CF1",
     "company": "Cloudflare",
     "companyLogo": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
-    "location": "Hybrid",
+    "location": "Distributed",
     "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Staff/Lead"
+      "Software Engineer"
     ],
-    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8383577?gh_jid=8383577",
-    "datePosted": "2026-12-14T20:34:52.000Z",
+    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8473213?gh_jid=8473213",
+    "datePosted": "2026-12-15T13:33:39.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Software Engineer, Identity & Access Management role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Forward Deployed Engineer, Professional Services - Zero Trust/CF1 role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8395756",
@@ -3918,21 +3903,21 @@
     "descriptionSnippet": "Explore this Senior Backend Engineer, Platform Enablement role at GitLab. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-cloudflare-8472062",
-    "slug": "cloudflare-systems-engineer",
-    "title": "Systems Engineer",
+    "id": "gh-cloudflare-8383577",
+    "slug": "cloudflare-principal-software-engineer-identity-access-management",
+    "title": "Principal Software Engineer, Identity & Access Management",
     "company": "Cloudflare",
     "companyLogo": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
     "location": "Hybrid",
     "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Software Engineer"
+      "Staff/Lead"
     ],
-    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8472062?gh_jid=8472062",
-    "datePosted": "2026-12-14T04:33:56.000Z",
+    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8383577?gh_jid=8383577",
+    "datePosted": "2026-12-14T20:34:52.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Systems Engineer role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Principal Software Engineer, Identity & Access Management role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-elastic-8468827",
@@ -4074,39 +4059,38 @@
     "descriptionSnippet": "Explore this Senior Backend Engineer (Python), AI Platform: AI Model Services role at GitLab. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-cloudflare-8155495",
-    "slug": "cloudflare-principal-software-engineer-enterprise-integrations",
-    "title": "Principal Software Engineer, Enterprise Integrations",
+    "id": "gh-cloudflare-8472062",
+    "slug": "cloudflare-systems-engineer",
+    "title": "Systems Engineer",
     "company": "Cloudflare",
     "companyLogo": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
     "location": "Hybrid",
     "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Staff/Lead"
+      "Software Engineer"
     ],
-    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8155495?gh_jid=8155495",
-    "datePosted": "2026-12-14T04:33:19.000Z",
+    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8472062?gh_jid=8472062",
+    "datePosted": "2026-12-14T04:33:56.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Software Engineer, Enterprise Integrations role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Systems Engineer role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8355157",
-    "slug": "elastic-senior-java-engineer-security-elasticsearch",
-    "title": "Senior Java Engineer - Security - Elasticsearch",
+    "id": "gh-elastic-8281841",
+    "slug": "elastic-full-stack-technical-developer",
+    "title": "Full Stack Technical Developer",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Poland; Spain; United Kingdom",
-    "region": "EU",
+    "location": "Costa Rica",
+    "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Java",
-      "Senior"
+      "Software Engineer"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8355157&gh_jid=8355157",
-    "datePosted": "2026-12-09T14:30:14.000Z",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8281841&gh_jid=8281841",
+    "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Java Engineer - Security - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Full Stack Technical Developer role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8334138",
@@ -4230,38 +4214,38 @@
     "descriptionSnippet": "Explore this Senior Software Engineer, Security Factory: Code Security role at GitLab. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-cloudflare-8476086",
-    "slug": "cloudflare-senior-systems-engineer-ai-search",
-    "title": "Senior Systems Engineer, AI Search",
+    "id": "gh-cloudflare-8155495",
+    "slug": "cloudflare-principal-software-engineer-enterprise-integrations",
+    "title": "Principal Software Engineer, Enterprise Integrations",
     "company": "Cloudflare",
     "companyLogo": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
     "location": "Hybrid",
     "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Senior"
+      "Staff/Lead"
     ],
-    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8476086?gh_jid=8476086",
-    "datePosted": "2026-12-12T00:03:02.000Z",
+    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8155495?gh_jid=8155495",
+    "datePosted": "2026-12-14T04:33:19.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Systems Engineer, AI Search role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Principal Software Engineer, Enterprise Integrations role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8281841",
-    "slug": "elastic-full-stack-technical-developer",
-    "title": "Full Stack Technical Developer",
+    "id": "gh-elastic-8247144",
+    "slug": "elastic-lead-data-engineer",
+    "title": "Lead Data Engineer",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Costa Rica",
-    "region": "Worldwide",
+    "location": "United States",
+    "region": "US",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Software Engineer"
+      "Staff/Lead"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8281841&gh_jid=8281841",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8247144&gh_jid=8247144",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Full Stack Technical Developer role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Lead Data Engineer role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8029120",
@@ -4385,38 +4369,39 @@
     "descriptionSnippet": "Explore this Staff Backend Engineer, Architecture Engineering: Nonlinear Productivity role at GitLab. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-cloudflare-8329758",
-    "slug": "cloudflare-technical-support-engineer-zero-trust",
-    "title": "Technical Support Engineer, Zero Trust",
+    "id": "gh-cloudflare-8476086",
+    "slug": "cloudflare-senior-systems-engineer-ai-search",
+    "title": "Senior Systems Engineer, AI Search",
     "company": "Cloudflare",
     "companyLogo": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
     "location": "Hybrid",
     "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Software Engineer"
+      "Senior"
     ],
-    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8329758?gh_jid=8329758",
-    "datePosted": "2026-12-10T16:23:11.000Z",
+    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8476086?gh_jid=8476086",
+    "datePosted": "2026-12-12T00:03:02.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Technical Support Engineer, Zero Trust role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Senior Systems Engineer, AI Search role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8247144",
-    "slug": "elastic-lead-data-engineer",
-    "title": "Lead Data Engineer",
+    "id": "gh-elastic-8378130",
+    "slug": "elastic-principal-java-developer-distributed-systems-serverless-elasticsearch",
+    "title": "Principal Java Developer - Distributed Systems, Serverless - Elasticsearch",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "United States",
-    "region": "US",
+    "location": "Canada",
+    "region": "Canada",
     "workplaceType": "Hybrid/Remote",
     "tags": [
+      "Java",
       "Staff/Lead"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8247144&gh_jid=8247144",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8378130&gh_jid=8378130",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Lead Data Engineer role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Principal Java Developer - Distributed Systems, Serverless - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8250389",
@@ -4557,22 +4542,22 @@
     "descriptionSnippet": "Explore this Senior Systems Engineer, Cloudflare One Appliance Team role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8378130",
-    "slug": "elastic-principal-java-developer-distributed-systems-serverless-elasticsearch",
-    "title": "Principal Java Developer - Distributed Systems, Serverless - Elasticsearch",
+    "id": "gh-elastic-8352578",
+    "slug": "elastic-principal-java-engineer-distributed-systems-serverless-elasticsearch",
+    "title": "Principal Java Engineer - Distributed Systems, Serverless - Elasticsearch",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Canada",
-    "region": "Canada",
+    "location": "Switzerland",
+    "region": "EU",
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "Java",
       "Staff/Lead"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8378130&gh_jid=8378130",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8352578&gh_jid=8352578",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Java Developer - Distributed Systems, Serverless - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Principal Java Engineer - Distributed Systems, Serverless - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8157275",
@@ -4715,22 +4700,22 @@
     "descriptionSnippet": "Explore this Senior Systems Engineer, Zaraz and Tagging role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8352578",
-    "slug": "elastic-principal-java-engineer-distributed-systems-serverless-elasticsearch",
-    "title": "Principal Java Engineer - Distributed Systems, Serverless - Elasticsearch",
+    "id": "gh-elastic-8075239",
+    "slug": "elastic-principal-software-engineer-global-ux-application-platform",
+    "title": "Principal Software Engineer - Global UX - Application - Platform",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Switzerland",
+    "location": "Greece; Portugal; Spain",
     "region": "EU",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Java",
+      "UI/UX",
       "Staff/Lead"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8352578&gh_jid=8352578",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8075239&gh_jid=8075239",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Java Engineer - Distributed Systems, Serverless - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Principal Software Engineer - Global UX - Application - Platform role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-6960831",
@@ -4874,22 +4859,21 @@
     "descriptionSnippet": "Explore this Cloudforce One REACT Analyst role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8075239",
-    "slug": "elastic-principal-software-engineer-global-ux-application-platform",
-    "title": "Principal Software Engineer - Global UX - Application - Platform",
+    "id": "gh-elastic-8240105",
+    "slug": "elastic-principal-software-engineer-i-ci-cd-platform-engineering-productivity",
+    "title": "Principal Software Engineer I - CI/CD - Platform Engineering Productivity",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Greece; Portugal; Spain",
-    "region": "EU",
+    "location": "United States",
+    "region": "US",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "UI/UX",
       "Staff/Lead"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8075239&gh_jid=8075239",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8240105&gh_jid=8240105",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Software Engineer - Global UX - Application - Platform role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Principal Software Engineer I - CI/CD - Platform Engineering Productivity role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8331341",
@@ -5031,9 +5015,9 @@
     "descriptionSnippet": "Explore this Distributed Systems Engineer - Network Services role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8240105",
-    "slug": "elastic-principal-software-engineer-i-ci-cd-platform-engineering-productivity",
-    "title": "Principal Software Engineer I - CI/CD - Platform Engineering Productivity",
+    "id": "gh-elastic-7784606",
+    "slug": "elastic-principal-software-engineer-query-engine-database-internals-elasticsearc",
+    "title": "Principal Software Engineer - Query Engine, Database Internals - Elasticsearch",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
     "location": "United States",
@@ -5042,10 +5026,10 @@
     "tags": [
       "Staff/Lead"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8240105&gh_jid=8240105",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=7784606&gh_jid=7784606",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Software Engineer I - CI/CD - Platform Engineering Productivity role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Principal Software Engineer - Query Engine, Database Internals - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8147559",
@@ -5187,9 +5171,9 @@
     "descriptionSnippet": "Explore this Senior Systems Engineer, Network Services role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-7784606",
-    "slug": "elastic-principal-software-engineer-query-engine-database-internals-elasticsearc",
-    "title": "Principal Software Engineer - Query Engine, Database Internals - Elasticsearch",
+    "id": "gh-elastic-8074819",
+    "slug": "elastic-principal-software-engineer-storage-engine-elasticsearch",
+    "title": "Principal Software Engineer - Storage Engine - Elasticsearch",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
     "location": "United States",
@@ -5198,10 +5182,10 @@
     "tags": [
       "Staff/Lead"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=7784606&gh_jid=7784606",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8074819&gh_jid=8074819",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Software Engineer - Query Engine, Database Internals - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Principal Software Engineer - Storage Engine - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-7731788",
@@ -5343,21 +5327,21 @@
     "descriptionSnippet": "Explore this Systems Engineer - Network Data Plane Software role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8074819",
-    "slug": "elastic-principal-software-engineer-storage-engine-elasticsearch",
-    "title": "Principal Software Engineer - Storage Engine - Elasticsearch",
+    "id": "gh-elastic-8407516",
+    "slug": "elastic-principal-software-engineer-vector-search-elasticsearch",
+    "title": "Principal Software Engineer - Vector Search - Elasticsearch",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "United States",
-    "region": "US",
+    "location": "Norway",
+    "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "Staff/Lead"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8074819&gh_jid=8074819",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8407516&gh_jid=8407516",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Software Engineer - Storage Engine - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Principal Software Engineer - Vector Search - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8350749",
@@ -5497,21 +5481,21 @@
     "descriptionSnippet": "Explore this Systems Engineer - Network Software Performance role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8407512",
-    "slug": "elastic-principal-software-engineer-vector-search-elasticsearch",
-    "title": "Principal Software Engineer - Vector Search - Elasticsearch",
+    "id": "gh-elastic-8446448",
+    "slug": "elastic-senior-full-stack-engineer-observability",
+    "title": "Senior Full Stack Engineer - Observability",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Hungary",
+    "location": "Greece",
     "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Staff/Lead"
+      "Senior"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8407512&gh_jid=8407512",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8446448&gh_jid=8446448",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Software Engineer - Vector Search - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Senior Full Stack Engineer - Observability role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8172457",
@@ -5633,21 +5617,22 @@
     "descriptionSnippet": "Explore this People Team Intern, EMEA Employment Compliance & Manager Enablement (Spring 2027) role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8446448",
-    "slug": "elastic-senior-full-stack-engineer-observability",
-    "title": "Senior Full Stack Engineer - Observability",
+    "id": "gh-elastic-8378072",
+    "slug": "elastic-senior-java-developer-distributed-systems-serverless-elasticsearch",
+    "title": "Senior Java Developer - Distributed Systems, Serverless - Elasticsearch",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Greece",
-    "region": "Worldwide",
+    "location": "Canada",
+    "region": "Canada",
     "workplaceType": "Hybrid/Remote",
     "tags": [
+      "Java",
       "Senior"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8446448&gh_jid=8446448",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8378072&gh_jid=8378072",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Full Stack Engineer - Observability role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Senior Java Developer - Distributed Systems, Serverless - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8205702",
@@ -5770,22 +5755,22 @@
     "descriptionSnippet": "Explore this Data Engineer role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8378072",
-    "slug": "elastic-senior-java-developer-distributed-systems-serverless-elasticsearch",
-    "title": "Senior Java Developer - Distributed Systems, Serverless - Elasticsearch",
+    "id": "gh-elastic-8378070",
+    "slug": "elastic-senior-java-engineer-distributed-systems-serverless-elasticsearch",
+    "title": "Senior Java Engineer - Distributed Systems, Serverless - Elasticsearch",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Canada",
-    "region": "Canada",
+    "location": "United States",
+    "region": "US",
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "Java",
       "Senior"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8378072&gh_jid=8378072",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8378070&gh_jid=8378070",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Java Developer - Distributed Systems, Serverless - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Senior Java Engineer - Distributed Systems, Serverless - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8187247",
@@ -5891,22 +5876,22 @@
     "descriptionSnippet": "Explore this Distributed Systems Engineer - Data Platform (Delivery, Database, Retrieval) role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8378079",
-    "slug": "elastic-senior-java-engineer-distributed-systems-serverless-elasticsearch",
-    "title": "Senior Java Engineer - Distributed Systems, Serverless - Elasticsearch",
+    "id": "gh-elastic-8355143",
+    "slug": "elastic-senior-java-engineer-security-elasticsearch",
+    "title": "Senior Java Engineer - Security - Elasticsearch",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Ireland",
-    "region": "EU",
+    "location": "Canada",
+    "region": "Canada",
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "Java",
       "Senior"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8378079&gh_jid=8378079",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8355143&gh_jid=8355143",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Java Engineer - Distributed Systems, Serverless - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Senior Java Engineer - Security - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8263374",
@@ -5978,18 +5963,18 @@
     "descriptionSnippet": "Explore this Staff Machine Learning Engineer role at Coinbase. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-cloudflare-8223480",
+    "id": "gh-cloudflare-8325821",
     "slug": "cloudflare-hardware-systems-engineer",
     "title": "Hardware Systems Engineer",
     "company": "Cloudflare",
     "companyLogo": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128",
-    "location": "In-Office",
+    "location": "Hybrid",
     "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "Software Engineer"
     ],
-    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8223480?gh_jid=8223480",
+    "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8325821?gh_jid=8325821",
     "datePosted": "2026-12-04T19:24:15.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Hardware Systems Engineer role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
@@ -6200,18 +6185,18 @@
     "descriptionSnippet": "Explore this Hardware Systems Engineer, Hardware Tools / Firmware role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8418957",
+    "id": "gh-elastic-8418954",
     "slug": "elastic-senior-software-engineer-storage-engine-database-internals-elasticsearch",
     "title": "Senior Software Engineer - Storage Engine, Database Internals - Elasticsearch",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Spain",
+    "location": "Poland",
     "region": "EU",
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "Senior"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8418957&gh_jid=8418957",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8418954&gh_jid=8418954",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Software Engineer - Storage Engine, Database Internals - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
@@ -6406,18 +6391,18 @@
     "descriptionSnippet": "Explore this Principal Software Engineer - Fintech role at Cloudflare. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-elastic-8406173",
+    "id": "gh-elastic-8406169",
     "slug": "elastic-senior-software-engineer-vector-search-elasticsearch",
     "title": "Senior Software Engineer - Vector Search - Elasticsearch",
     "company": "Elastic",
     "companyLogo": "https://www.google.com/s2/favicons?domain=elastic.com&sz=128",
-    "location": "Switzerland",
-    "region": "EU",
+    "location": "Portugal",
+    "region": "Worldwide",
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "Senior"
     ],
-    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8406173&gh_jid=8406173",
+    "applyUrl": "https://jobs.elastic.co/jobs?gh_jid=8406169&gh_jid=8406169",
     "datePosted": "2026-12-08T19:44:03.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Software Engineer - Vector Search - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
