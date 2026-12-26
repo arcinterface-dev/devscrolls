@@ -1,39 +1,117 @@
 [
   {
-    "id": "arbeitnow-remote-senior-software-engineer-database-reliability-175150",
-    "slug": "langchain-senior-software-engineer-database-reliability",
-    "title": "Senior Software Engineer, Database Reliability",
-    "company": "LangChain",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=langchain.com&sz=128",
-    "location": "Remote",
+    "id": "arbeitnow-remote-senior-python-backend-engineer-berlin-427375",
+    "slug": "makersite-gmbh-senior-python-backend-engineer-m-f-x",
+    "title": "Senior Python Backend Engineer (m/f/x)",
+    "company": "Makersite GmbH",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=makersitegmbh.com&sz=128",
+    "location": "Remote job",
     "region": "Worldwide",
     "workplaceType": "Remote",
     "tags": [
+      "Backend",
       "Python",
-      "Rust",
       "Staff/Lead"
     ],
-    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/langchain/remote-senior-software-engineer-database-reliability-175150",
-    "datePosted": "2026-12-25T09:40:13.000Z",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-senior-python-backend-engineer-berlin-427375",
+    "datePosted": "2026-12-26T06:52:09.000Z",
     "source": "Arbeitnow",
-    "descriptionSnippet": "About UsAt LangChain, our mission is to enable every company to own its intelligence. We believe agents will transform how companies operate, and we're building the foundation to m..."
+    "descriptionSnippet": "Job Title: (Senior) Python Engineer (m/f/x)Location: EU(Remote)Who You’ll Work For:At Makersite, we're pioneering the future of sustainable product development and digital collabor..."
   },
   {
-    "id": "arbeitnow-remote-endear-product-manager-222971",
-    "slug": "eleve-talent-endear-product-manager",
-    "title": "Endear - Product Manager",
-    "company": "Eleve Talent",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=elevetalent.com&sz=128",
+    "id": "arbeitnow-remote-senior-staff-product-engineer-full-stack-koln-26050",
+    "slug": "epilot-gmbh-senior-staff-product-engineer-full-stack-m-f-d",
+    "title": "Senior/Staff Product Engineer (Full Stack) (m/f/d)",
+    "company": "epilot GmbH",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=epilotgmbh.com&sz=128",
+    "location": "Remote job",
+    "region": "Worldwide",
+    "workplaceType": "Remote",
+    "tags": [
+      "Frontend",
+      "Backend",
+      "Full-Stack",
+      "React"
+    ],
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/epilot-gmbh/remote-senior-staff-product-engineer-full-stack-koln-26050",
+    "datePosted": "2026-12-26T06:51:58.000Z",
+    "source": "Arbeitnow",
+    "descriptionSnippet": "Are you ready to be a technology leader in the SaaS space? Join epilot!We are looking for product minded engineers not only coders. We're seeking builders who bridge technical expe..."
+  },
+  {
+    "id": "arbeitnow-remote-ai-process-forward-deployed-engineer-62163",
+    "slug": "camunda-ai-process-forward-deployed-engineer",
+    "title": "AI Process Forward Deployed Engineer",
+    "company": "Camunda",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=camunda.com&sz=128",
     "location": "Remote",
     "region": "Worldwide",
     "workplaceType": "Remote",
     "tags": [
+      "React",
+      "Java",
       "Staff/Lead"
     ],
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/eleve-talent/remote-endear-product-manager-222971",
-    "datePosted": "2026-12-25T03:40:14.000Z",
+    "applyUrl": "https://www.arbeitnow.com/jobs/companies/camunda/remote-ai-process-forward-deployed-engineer-62163",
+    "datePosted": "2026-12-26T03:40:20.000Z",
     "source": "Arbeitnow",
-    "descriptionSnippet": "Our StoryAt Endear, we’re building the first modern CRM for retail teams, starting with the frontline.Our software helps retail teams build stronger customer relationships through..."
+    "descriptionSnippet": "Camunda is the enterprise platform for agentic orchestration, enabling organizations to coordinate AI agents, people, and systems across complex, end-to-end business processes. Wit..."
+  },
+  {
+    "id": "arbeitnow-remote-sr-data-platform-engineer-448429",
+    "slug": "dataiku-sr-data-platform-engineer",
+    "title": "Sr Data Platform Engineer",
+    "company": "dataiku",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=dataiku.com&sz=128",
+    "location": "Remote",
+    "region": "Worldwide",
+    "workplaceType": "Remote",
+    "tags": [
+      "AI / ML",
+      "Python",
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/dataiku/remote-sr-data-platform-engineer-448429",
+    "datePosted": "2026-12-26T00:55:25.000Z",
+    "source": "Arbeitnow",
+    "descriptionSnippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;a href=&quot;https://www.dataiku.com/?utm_source=newswire&amp;amp;utm_medium=press-release&amp;amp;utm_campaign=PlatformforA..."
+  },
+  {
+    "id": "arbeitnow-devops-engineer-w-m-remote-134332",
+    "slug": "pennylane-sas-devops-engineer-w-m-remote",
+    "title": "DevOps Engineer W/M (remote) 🇪🇺",
+    "company": "Pennylane SAS",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=pennylanesas.com&sz=128",
+    "location": "Remote",
+    "region": "Worldwide",
+    "workplaceType": "Remote",
+    "tags": [
+      "Frontend",
+      "Backend",
+      "React",
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/pennylane-sas/devops-engineer-w-m-remote-134332",
+    "datePosted": "2026-12-25T21:40:12.000Z",
+    "source": "Arbeitnow",
+    "descriptionSnippet": "Are you looking to have an impact on the daily life of millions of entrepreneurs in France (and tomorrow in Europe)?Are you looking for a work environment that values trust, proact..."
+  },
+  {
+    "id": "gh-twilio-8108771",
+    "slug": "twilio-software-engineer-devops-observability",
+    "title": "Software Engineer (DevOps Observability)",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - Ireland",
+    "region": "EU",
+    "workplaceType": "Remote",
+    "tags": [
+      "Software Engineer"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8108771",
+    "datePosted": "2026-12-25T15:28:08.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Software Engineer (DevOps Observability) role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8415139",
@@ -51,110 +129,6 @@
     "datePosted": "2026-12-25T00:14:26.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Full-Stack Software Engineer, Signals role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "arbeitnow-remote-senior-product-engineer-germany-133291",
-    "slug": "makersite-gmbh-senior-product-engineer-m-f-x",
-    "title": "Senior Product Engineer (m/f/x)",
-    "company": "Makersite GmbH",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=makersitegmbh.com&sz=128",
-    "location": "Remote job",
-    "region": "Worldwide",
-    "workplaceType": "Remote",
-    "tags": [
-      "Java",
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-senior-product-engineer-germany-133291",
-    "datePosted": "2026-12-24T21:31:41.000Z",
-    "source": "Arbeitnow",
-    "descriptionSnippet": "Senior Product Engineer (m/f/x)&nbsp;Location: EU/UK&nbsp;(Remote)&nbsp;EUR 70,000 – EUR 100,000&nbsp;&nbsp;Who You’ll Work For:&nbsp;&nbsp;At Makersite, we're pioneering the futur..."
-  },
-  {
-    "id": "arbeitnow-remote-ai-translation-quality-reviewer-french-italian-independent-contractor-france-356286",
-    "slug": "cloudfactory-ai-translation-quality-reviewer-french-italian-independent-contract",
-    "title": "AI Translation Quality Reviewer - French & Italian (Independent Contractor)",
-    "company": "Cloudfactory",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=cloudfactory.com&sz=128",
-    "location": "Remote (France)",
-    "region": "EU",
-    "workplaceType": "Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/cloudfactory/remote-ai-translation-quality-reviewer-french-italian-independent-contractor-france-356286",
-    "datePosted": "2026-12-24T20:20:19.000Z",
-    "source": "Arbeitnow",
-    "descriptionSnippet": "Who we areAt CloudFactory, we are a mission-driven team passionate about unlocking the disruptive potential of AI for the world. By combining advanced technology with a global netw..."
-  },
-  {
-    "id": "arbeitnow-remote-lawyer-ai-expert-germany-25410",
-    "slug": "weekday-1-lawyer-ai-expert",
-    "title": "Lawyer, AI Expert",
-    "company": "Weekday 1",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=weekday1.com&sz=128",
-    "location": "Remote (Germany)",
-    "region": "EU",
-    "workplaceType": "Remote",
-    "tags": [
-      "Software Engineer"
-    ],
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/weekday-1/remote-lawyer-ai-expert-germany-25410",
-    "datePosted": "2026-12-24T18:20:06.000Z",
-    "source": "Arbeitnow",
-    "descriptionSnippet": "This role is for one of our clientsLocation Requirements: Australia, France, Germany, Japan, South Korea, Spain, United Kingdom, United StatesRole Type: Independent ContractorWork..."
-  },
-  {
-    "id": "arbeitnow-remote-data-engineer-paris-60367",
-    "slug": "european-dynamics-data-engineer",
-    "title": "Data Engineer",
-    "company": "European Dynamics",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=europeandynamics.com&sz=128",
-    "location": "Remote (Paris, France)",
-    "region": "EU",
-    "workplaceType": "Remote",
-    "tags": [
-      "Python",
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://www.arbeitnow.fr/jobs/companies/european-dynamics/remote-data-engineer-paris-60367",
-    "datePosted": "2026-12-24T17:20:04.000Z",
-    "source": "Arbeitnow",
-    "descriptionSnippet": "We currently have a vacancy for a Data Engineer fluent in English, to offer his/her services as an expert remotely (within EU). In the context of the first assignment, the successf..."
-  },
-  {
-    "id": "gh-twilio-8108771",
-    "slug": "twilio-software-engineer-devops-observability",
-    "title": "Software Engineer (DevOps Observability)",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - Ireland",
-    "region": "EU",
-    "workplaceType": "Remote",
-    "tags": [
-      "Software Engineer"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8108771",
-    "datePosted": "2026-12-24T15:33:43.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Software Engineer (DevOps Observability) role at Twilio. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "arbeitnow-remote-people-lead-283831",
-    "slug": "nebuly-people-lead",
-    "title": "People Lead",
-    "company": "Nebuly",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=nebuly.com&sz=128",
-    "location": "Remote",
-    "region": "Worldwide",
-    "workplaceType": "Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://www.arbeitnow.com/jobs/companies/nebuly/remote-people-lead-283831",
-    "datePosted": "2026-12-24T12:40:14.000Z",
-    "source": "Arbeitnow",
-    "descriptionSnippet": "Location: Remote, EuropeType: Full-timeLevel: Mid-SeniorReporting to: CEOAbout NebulyEvery large company is investing in AI agents. Ask what that money has returned, and most can’t..."
   },
   {
     "id": "gh-airbnb-7975743",
@@ -549,6 +523,24 @@
     "descriptionSnippet": "We’re looking for a pragmatic, security-minded Full-Stack Developer to help build and scale Fluence’s B2B products used by clinicians, researchers, and organizations in psychedelic..."
   },
   {
+    "id": "gh-twilio-8258593",
+    "slug": "twilio-staff-machine-learning-engineer-l4",
+    "title": "Staff Machine Learning Engineer (L4)",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - India",
+    "region": "Worldwide",
+    "workplaceType": "Remote",
+    "tags": [
+      "AI / ML",
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258593",
+    "datePosted": "2026-12-25T15:28:05.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Staff Machine Learning Engineer (L4) role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-reddit-8486463",
     "slug": "reddit-staff-engineer-ads-recommendations-and-forecasting",
     "title": "Staff Engineer, Ads Recommendations and Forecasting",
@@ -564,24 +556,6 @@
     "datePosted": "2026-12-25T00:14:26.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Staff Engineer, Ads Recommendations and Forecasting role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-8258593",
-    "slug": "twilio-staff-machine-learning-engineer-l4",
-    "title": "Staff Machine Learning Engineer (L4)",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - India",
-    "region": "Worldwide",
-    "workplaceType": "Remote",
-    "tags": [
-      "AI / ML",
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258593",
-    "datePosted": "2026-12-24T15:33:37.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Machine Learning Engineer (L4) role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8507536",
@@ -857,6 +831,24 @@
     "descriptionSnippet": "Join Notion as a Software Engineer, Trust & Safety. Building high-performance software with modern engineering standards."
   },
   {
+    "id": "gh-twilio-8258589",
+    "slug": "twilio-staff-machine-learning-engineer",
+    "title": "Staff Machine Learning Engineer",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - Ontario, Canada (DNU)",
+    "region": "Canada",
+    "workplaceType": "Remote",
+    "tags": [
+      "AI / ML",
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258589",
+    "datePosted": "2026-12-25T15:27:56.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Staff Machine Learning Engineer role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-reddit-8477534",
     "slug": "reddit-staff-machine-learning-engineer-ads",
     "title": "Staff Machine Learning Engineer, Ads",
@@ -873,24 +865,6 @@
     "datePosted": "2026-12-25T00:14:26.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Staff Machine Learning Engineer, Ads role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-8258589",
-    "slug": "twilio-staff-machine-learning-engineer",
-    "title": "Staff Machine Learning Engineer",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - Ontario, Canada (DNU)",
-    "region": "Canada",
-    "workplaceType": "Remote",
-    "tags": [
-      "AI / ML",
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258589",
-    "datePosted": "2026-12-24T15:33:27.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Machine Learning Engineer role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8502470",
@@ -1151,21 +1125,21 @@
     "descriptionSnippet": "Join Supabase as a Software Engineer - Pipelines. Building high-performance software with modern engineering standards."
   },
   {
-    "id": "ashby-notion-c777ed1e-e23f-4b76-bc21-039aaf06c1de",
-    "slug": "notion-staff-software-engineer-ai-agents",
-    "title": "Staff Software Engineer, AI Agents",
-    "company": "Notion",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=notion.com&sz=128",
-    "location": "San Francisco, California",
-    "region": "US",
+    "id": "gh-twilio-8258587",
+    "slug": "twilio-machine-learning-engineer-l3",
+    "title": "Machine Learning Engineer (L3)",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - India",
+    "region": "Worldwide",
     "workplaceType": "Remote",
     "tags": [
-      "Staff/Lead"
+      "AI / ML"
     ],
-    "applyUrl": "https://jobs.ashbyhq.com/notion/c777ed1e-e23f-4b76-bc21-039aaf06c1de",
-    "datePosted": "2026-11-25T21:34:00.621Z",
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258587",
+    "datePosted": "2026-12-25T15:27:50.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Join Notion as a Staff Software Engineer, AI Agents. Building high-performance software with modern engineering standards."
+    "descriptionSnippet": "Explore this Machine Learning Engineer (L3) role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8440092",
@@ -1183,23 +1157,6 @@
     "datePosted": "2026-12-25T00:14:25.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Staff Engineer, Ads Formats, Catalogs and Safety role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-8258587",
-    "slug": "twilio-machine-learning-engineer-l3",
-    "title": "Machine Learning Engineer (L3)",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - India",
-    "region": "Worldwide",
-    "workplaceType": "Remote",
-    "tags": [
-      "AI / ML"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258587",
-    "datePosted": "2026-12-24T15:33:17.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Machine Learning Engineer (L3) role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8506464",
@@ -1413,6 +1370,23 @@
     "descriptionSnippet": "Join Perplexity AI as a Member of Technical Staff (Software Engineer, Privacy). Building high-performance software with modern engineering standards."
   },
   {
+    "id": "gh-twilio-8240288",
+    "slug": "twilio-staff-software-engineer-l4",
+    "title": "Staff Software Engineer (L4)",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - Ireland",
+    "region": "EU",
+    "workplaceType": "Remote",
+    "tags": [
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8240288",
+    "datePosted": "2026-12-25T15:27:40.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Staff Software Engineer (L4) role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-reddit-8368600",
     "slug": "reddit-senior-staff-machine-learning-engineer-ads-ranking",
     "title": "Senior Staff Machine Learning Engineer, Ads Ranking ",
@@ -1429,23 +1403,6 @@
     "datePosted": "2026-12-25T00:14:25.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Staff Machine Learning Engineer, Ads Ranking  role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-8240288",
-    "slug": "twilio-staff-software-engineer-l4",
-    "title": "Staff Software Engineer (L4)",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - Ireland",
-    "region": "EU",
-    "workplaceType": "Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8240288",
-    "datePosted": "2026-12-24T15:32:56.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Software Engineer (L4) role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-7998356",
@@ -1654,6 +1611,23 @@
     "descriptionSnippet": "Join Perplexity AI as a Member of Technical Staff (Software Engineer, Training Infrastructure). Building high-performance software with modern engineering standards."
   },
   {
+    "id": "gh-twilio-8494651",
+    "slug": "twilio-software-engineer-l2-supernetwork",
+    "title": "Software Engineer (L2) Supernetwork",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - Estonia",
+    "region": "Worldwide",
+    "workplaceType": "Remote",
+    "tags": [
+      "Software Engineer"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8494651",
+    "datePosted": "2026-12-25T15:24:13.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Software Engineer (L2) Supernetwork role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-reddit-8476557",
     "slug": "reddit-staff-machine-learning-engineer-ads-measurement",
     "title": "Staff Machine Learning Engineer, Ads Measurement",
@@ -1670,23 +1644,6 @@
     "datePosted": "2026-12-25T00:14:25.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Staff Machine Learning Engineer, Ads Measurement role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-8393933",
-    "slug": "twilio-staff-data-engineer",
-    "title": "Staff Data Engineer",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - Ireland",
-    "region": "EU",
-    "workplaceType": "Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8393933",
-    "datePosted": "2026-12-24T15:28:10.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Data Engineer role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8351417",
@@ -1881,6 +1838,23 @@
     "descriptionSnippet": "Explore this Staff Software Engineer, Windows/Enterprise role at Mozilla. Direct company career opening with high-impact engineering opportunities."
   },
   {
+    "id": "gh-twilio-8494647",
+    "slug": "twilio-software-engineer-supernetwork",
+    "title": "Software Engineer Supernetwork",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - Ireland",
+    "region": "EU",
+    "workplaceType": "Remote",
+    "tags": [
+      "Software Engineer"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8494647",
+    "datePosted": "2026-12-25T15:24:07.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Software Engineer Supernetwork role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-reddit-8029120",
     "slug": "reddit-senior-machine-learning-engineer-ads-forecasting-scenarios",
     "title": "Senior Machine Learning Engineer, Ads Forecasting & Scenarios",
@@ -1897,23 +1871,6 @@
     "datePosted": "2026-12-25T00:14:24.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Machine Learning Engineer, Ads Forecasting & Scenarios role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-8494651",
-    "slug": "twilio-software-engineer-l2-supernetwork",
-    "title": "Software Engineer (L2) Supernetwork",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - Estonia",
-    "region": "Worldwide",
-    "workplaceType": "Remote",
-    "tags": [
-      "Software Engineer"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8494651",
-    "datePosted": "2026-12-24T15:24:16.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Software Engineer (L2) Supernetwork role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8024316",
@@ -2089,6 +2046,23 @@
     "descriptionSnippet": "Explore this Senior Software Engineer, Windows/Enterprise role at Mozilla. Direct company career opening with high-impact engineering opportunities."
   },
   {
+    "id": "gh-twilio-8393933",
+    "slug": "twilio-staff-data-engineer",
+    "title": "Staff Data Engineer",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - Ireland",
+    "region": "EU",
+    "workplaceType": "Remote",
+    "tags": [
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8393933",
+    "datePosted": "2026-12-25T15:22:58.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Staff Data Engineer role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-reddit-8334138",
     "slug": "reddit-staff-machine-learning-engineer-ads-forecasting-scenarios",
     "title": "Staff Machine Learning Engineer, Ads Forecasting & Scenarios",
@@ -2105,23 +2079,6 @@
     "datePosted": "2026-12-25T00:14:24.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Staff Machine Learning Engineer, Ads Forecasting & Scenarios role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-8494647",
-    "slug": "twilio-software-engineer-supernetwork",
-    "title": "Software Engineer Supernetwork",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - Ireland",
-    "region": "EU",
-    "workplaceType": "Remote",
-    "tags": [
-      "Software Engineer"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8494647",
-    "datePosted": "2026-12-24T15:24:13.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Software Engineer Supernetwork role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-7955579",
@@ -2263,21 +2220,21 @@
     "descriptionSnippet": "Explore this Staff Engineer - Cloud Networks role at Datadog. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-mozilla-8402874",
-    "slug": "mozilla-staff-performance-engineer-javascript-engine-spidermonkey",
-    "title": "Staff Performance Engineer, JavaScript Engine (SpiderMonkey)",
-    "company": "Mozilla",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=mozilla.com&sz=128",
-    "location": "Remote Canada",
-    "region": "Canada",
+    "id": "gh-twilio-8476928",
+    "slug": "twilio-software-engineer-l3",
+    "title": "Software Engineer (L3)",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - US",
+    "region": "US",
     "workplaceType": "Remote",
     "tags": [
-      "Staff/Lead"
+      "Software Engineer"
     ],
-    "applyUrl": "https://job-boards.greenhouse.io/mozilla/jobs/8402874",
-    "datePosted": "2026-11-25T17:12:31.000Z",
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8476928",
+    "datePosted": "2026-12-23T19:47:25.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Performance Engineer, JavaScript Engine (SpiderMonkey) role at Mozilla. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Software Engineer (L3) role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-reddit-8194576",
@@ -2295,23 +2252,6 @@
     "datePosted": "2026-12-25T00:14:23.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Frontend Engineer, Ads role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-8476928",
-    "slug": "twilio-software-engineer-l3",
-    "title": "Software Engineer (L3)",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - US",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Software Engineer"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8476928",
-    "datePosted": "2026-12-23T19:47:25.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Software Engineer (L3) role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8325753",
@@ -2452,23 +2392,6 @@
     "descriptionSnippet": "Explore this Staff Software Engineer - SRE role at Datadog. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8240716",
-    "slug": "reddit-frontend-engineer-ads-campaign-manager",
-    "title": "Frontend Engineer, Ads Campaign Manager",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Frontend"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8240716",
-    "datePosted": "2026-12-25T00:14:23.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Frontend Engineer, Ads Campaign Manager role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8131089",
     "slug": "twilio-software-engineer-p2",
     "title": "Software Engineer, (P2)",
@@ -2484,6 +2407,23 @@
     "datePosted": "2026-12-23T00:16:57.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Software Engineer, (P2) role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8240716",
+    "slug": "reddit-frontend-engineer-ads-campaign-manager",
+    "title": "Frontend Engineer, Ads Campaign Manager",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Frontend"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8240716",
+    "datePosted": "2026-12-25T00:14:23.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Frontend Engineer, Ads Campaign Manager role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-7858738",
@@ -2624,23 +2564,6 @@
     "descriptionSnippet": "Explore this Staff Software Engineer - Transactional Storage  role at Datadog. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-7980795",
-    "slug": "reddit-senior-software-engineer-agentic-ads-experience",
-    "title": "Senior Software Engineer, Agentic Ads Experience",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Senior"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/7980795",
-    "datePosted": "2026-12-25T00:14:23.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Software Engineer, Agentic Ads Experience role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8056276",
     "slug": "twilio-senior-software-engineer-identity",
     "title": "Senior Software Engineer, Identity",
@@ -2656,6 +2579,23 @@
     "datePosted": "2026-12-18T21:13:55.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Software Engineer, Identity role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-7980795",
+    "slug": "reddit-senior-software-engineer-agentic-ads-experience",
+    "title": "Senior Software Engineer, Agentic Ads Experience",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Senior"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/7980795",
+    "datePosted": "2026-12-25T00:14:23.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Senior Software Engineer, Agentic Ads Experience role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8263303",
@@ -2779,6 +2719,23 @@
     "descriptionSnippet": "Explore this Senior Software Engineer - Node - Search Inference - Platform role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
+    "id": "gh-twilio-8247182",
+    "slug": "twilio-software-engineer-l2-messaging-channels-team",
+    "title": "Software Engineer (L2) Messaging Channels Team ",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - US",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Software Engineer"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8247182",
+    "datePosted": "2026-12-17T17:37:24.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Software Engineer (L2) Messaging Channels Team  role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-reddit-8157275",
     "slug": "reddit-senior-staff-machine-learning-systems-engineer-ads-ml-platform",
     "title": "Senior Staff Machine Learning Systems Engineer, Ads ML Platform",
@@ -2795,23 +2752,6 @@
     "datePosted": "2026-12-25T00:14:23.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Staff Machine Learning Systems Engineer, Ads ML Platform role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-8247182",
-    "slug": "twilio-software-engineer-l2-messaging-channels-team",
-    "title": "Software Engineer (L2) Messaging Channels Team ",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - US",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Software Engineer"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8247182",
-    "datePosted": "2026-12-17T17:37:24.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Software Engineer (L2) Messaging Channels Team  role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8325603",
@@ -2934,6 +2874,23 @@
     "descriptionSnippet": "Explore this Principal Software Engineer - Search Infra - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
+    "id": "gh-twilio-8396149",
+    "slug": "twilio-sr-architect-machine-learning-identity-fraud-risk",
+    "title": "Sr Architect, Machine Learning – Identity, Fraud & Risk",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - US",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "AI / ML"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8396149",
+    "datePosted": "2026-12-16T22:39:54.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Sr Architect, Machine Learning – Identity, Fraud & Risk role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-reddit-8250389",
     "slug": "reddit-staff-machine-learning-engineer-ads-creative-effectiveness",
     "title": "Staff Machine Learning Engineer, Ads Creative Effectiveness",
@@ -2950,23 +2907,6 @@
     "datePosted": "2026-12-25T00:14:23.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Staff Machine Learning Engineer, Ads Creative Effectiveness role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-8396149",
-    "slug": "twilio-sr-architect-machine-learning-identity-fraud-risk",
-    "title": "Sr Architect, Machine Learning – Identity, Fraud & Risk",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - US",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "AI / ML"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8396149",
-    "datePosted": "2026-12-16T22:39:54.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Sr Architect, Machine Learning – Identity, Fraud & Risk role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-6757302",
@@ -3090,23 +3030,6 @@
     "descriptionSnippet": "Explore this Senior Software Engineer - Search Engineering - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8500842",
-    "slug": "reddit-trust-safety-policy-user-rights-policy-senior-specialist-ie",
-    "title": "Trust & Safety Policy - User Rights Policy Senior Specialist (IE)",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - Ireland",
-    "region": "EU",
-    "workplaceType": "Remote",
-    "tags": [
-      "Senior"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8500842",
-    "datePosted": "2026-12-22T15:21:22.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Trust & Safety Policy - User Rights Policy Senior Specialist (IE) role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8476924",
     "slug": "twilio-software-engineer-l2",
     "title": "Software Engineer (L2)",
@@ -3122,6 +3045,23 @@
     "datePosted": "2026-12-12T15:43:56.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Software Engineer (L2) role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8500842",
+    "slug": "reddit-trust-safety-policy-user-rights-policy-senior-specialist-ie",
+    "title": "Trust & Safety Policy - User Rights Policy Senior Specialist (IE)",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - Ireland",
+    "region": "EU",
+    "workplaceType": "Remote",
+    "tags": [
+      "Senior"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8500842",
+    "datePosted": "2026-12-22T15:21:22.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Trust & Safety Policy - User Rights Policy Senior Specialist (IE) role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8385577",
@@ -3244,23 +3184,6 @@
     "descriptionSnippet": "Explore this Senior Software Engineer - EDR Workflows - Security role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8263445",
-    "slug": "reddit-backend-engineer-iii-user-safety",
-    "title": "Backend Engineer III, User Safety",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Backend"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8263445",
-    "datePosted": "2026-12-22T15:21:21.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Backend Engineer III, User Safety role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8476926",
     "slug": "twilio-machine-learning-engineer-l3",
     "title": "Machine Learning Engineer L3",
@@ -3276,6 +3199,23 @@
     "datePosted": "2026-12-12T15:38:35.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Machine Learning Engineer L3 role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8263445",
+    "slug": "reddit-backend-engineer-iii-user-safety",
+    "title": "Backend Engineer III, User Safety",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Backend"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8263445",
+    "datePosted": "2026-12-22T15:21:21.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Backend Engineer III, User Safety role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8065789",
@@ -3401,23 +3341,6 @@
     "descriptionSnippet": "Explore this Senior Software Engineer (Java, Gradle, CI/CD) - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8147559",
-    "slug": "reddit-front-end-software-engineer-consumer-engineering",
-    "title": "Front End Software Engineer, Consumer Engineering",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Software Engineer"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8147559",
-    "datePosted": "2026-12-22T15:21:21.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Front End Software Engineer, Consumer Engineering role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8476922",
     "slug": "twilio-machine-learning-engineer-l2",
     "title": "Machine Learning Engineer L2",
@@ -3433,6 +3356,23 @@
     "datePosted": "2026-12-12T15:27:33.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Machine Learning Engineer L2 role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8147559",
+    "slug": "reddit-front-end-software-engineer-consumer-engineering",
+    "title": "Front End Software Engineer, Consumer Engineering",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Software Engineer"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8147559",
+    "datePosted": "2026-12-22T15:21:21.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Front End Software Engineer, Consumer Engineering role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8197715",
@@ -3558,23 +3498,6 @@
     "descriptionSnippet": "Explore this Lead IT Systems Engineer role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8399817",
-    "slug": "reddit-principal-engineer-security",
-    "title": "Principal Engineer, Security",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8399817",
-    "datePosted": "2026-12-22T15:21:21.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Engineer, Security role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8417806",
     "slug": "twilio-manager-software-engineering",
     "title": "Manager, Software Engineering",
@@ -3590,6 +3513,23 @@
     "datePosted": "2026-12-11T19:16:53.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Manager, Software Engineering role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8399817",
+    "slug": "reddit-principal-engineer-security",
+    "title": "Principal Engineer, Security",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8399817",
+    "datePosted": "2026-12-22T15:21:21.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Principal Engineer, Security role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8411254",
@@ -3716,23 +3656,6 @@
     "descriptionSnippet": "Explore this Software Engineering Manager - Search Relevance - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8350761",
-    "slug": "reddit-principal-software-engineer-infrastructure",
-    "title": "Principal Software Engineer, Infrastructure ",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8350761",
-    "datePosted": "2026-12-22T15:21:21.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Software Engineer, Infrastructure  role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8448058",
     "slug": "twilio-architect-software-engineering",
     "title": "Architect, Software Engineering",
@@ -3748,6 +3671,23 @@
     "datePosted": "2026-12-10T21:41:13.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Architect, Software Engineering role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8350761",
+    "slug": "reddit-principal-software-engineer-infrastructure",
+    "title": "Principal Software Engineer, Infrastructure ",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8350761",
+    "datePosted": "2026-12-22T15:21:21.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Principal Software Engineer, Infrastructure  role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8393726",
@@ -3870,6 +3810,23 @@
     "descriptionSnippet": "Explore this Senior Java Engineer - Security - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
+    "id": "gh-twilio-8385595",
+    "slug": "twilio-senior-manager-software-engineering-ola",
+    "title": "Senior Manager, Software Engineering, Ola",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - US",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Senior"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8385595",
+    "datePosted": "2026-12-10T21:41:06.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Senior Manager, Software Engineering, Ola role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-reddit-8147617",
     "slug": "reddit-senior-frontend-software-engineer-consumer-engineering",
     "title": "Senior Frontend Software Engineer, Consumer Engineering",
@@ -3886,23 +3843,6 @@
     "datePosted": "2026-12-22T15:21:21.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Frontend Software Engineer, Consumer Engineering role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-8385595",
-    "slug": "twilio-senior-manager-software-engineering-ola",
-    "title": "Senior Manager, Software Engineering, Ola",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - US",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Senior"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8385595",
-    "datePosted": "2026-12-10T21:41:06.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Manager, Software Engineering, Ola role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-7826337",
@@ -4025,6 +3965,23 @@
     "descriptionSnippet": "Explore this Lead Data Engineer role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
+    "id": "gh-twilio-8405813",
+    "slug": "twilio-principal-engineer-cloud-security",
+    "title": "Principal Engineer, Cloud Security",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - US",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8405813",
+    "datePosted": "2026-12-09T19:23:14.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Principal Engineer, Cloud Security role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-reddit-8304463",
     "slug": "reddit-senior-machine-learning-engineer-ads-ml-efficiency",
     "title": "Senior Machine Learning Engineer, Ads ML Efficiency",
@@ -4041,23 +3998,6 @@
     "datePosted": "2026-12-22T15:21:21.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Machine Learning Engineer, Ads ML Efficiency role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-8405813",
-    "slug": "twilio-principal-engineer-cloud-security",
-    "title": "Principal Engineer, Cloud Security",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - US",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/8405813",
-    "datePosted": "2026-12-09T19:23:14.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Engineer, Cloud Security role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8232153",
@@ -4181,23 +4121,6 @@
     "descriptionSnippet": "Explore this Principal Java Developer - Distributed Systems, Serverless - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8187247",
-    "slug": "reddit-senior-software-engineer-consumer-engineering",
-    "title": "Senior Software Engineer, Consumer Engineering",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Senior"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8187247",
-    "datePosted": "2026-12-22T15:21:21.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Software Engineer, Consumer Engineering role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8406767",
     "slug": "twilio-senior-manager-software-engineering-l5",
     "title": "Senior Manager, Software Engineering (L5)",
@@ -4213,6 +4136,23 @@
     "datePosted": "2026-12-09T16:46:28.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior Manager, Software Engineering (L5) role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8187247",
+    "slug": "reddit-senior-software-engineer-consumer-engineering",
+    "title": "Senior Software Engineer, Consumer Engineering",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Senior"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8187247",
+    "datePosted": "2026-12-22T15:21:21.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Senior Software Engineer, Consumer Engineering role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-7453190",
@@ -4335,23 +4275,6 @@
     "descriptionSnippet": "Explore this Principal Java Engineer - Distributed Systems, Serverless - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8350749",
-    "slug": "reddit-senior-software-engineer-grc",
-    "title": "Senior Software Engineer, GRC ",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Senior"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8350749",
-    "datePosted": "2026-12-22T15:21:21.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Software Engineer, GRC  role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8458308",
     "slug": "twilio-senior-staff-engineer-agent-shield",
     "title": "Senior/Staff Engineer - Agent Shield",
@@ -4367,6 +4290,23 @@
     "datePosted": "2026-12-09T13:27:40.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior/Staff Engineer - Agent Shield role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8350749",
+    "slug": "reddit-senior-software-engineer-grc",
+    "title": "Senior Software Engineer, GRC ",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Senior"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8350749",
+    "datePosted": "2026-12-22T15:21:21.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Senior Software Engineer, GRC  role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8263282",
@@ -4491,23 +4431,6 @@
     "descriptionSnippet": "Explore this Principal Software Engineer - Global UX - Application - Platform role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8331341",
-    "slug": "reddit-senior-software-engineer-infrastructure-engineering",
-    "title": "Senior Software Engineer, Infrastructure Engineering",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Senior"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8331341",
-    "datePosted": "2026-12-22T15:21:21.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Software Engineer, Infrastructure Engineering role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8405831",
     "slug": "twilio-machine-learning-engineer-4",
     "title": "Machine Learning Engineer 4",
@@ -4523,6 +4446,23 @@
     "datePosted": "2026-12-09T13:27:39.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Machine Learning Engineer 4 role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8331341",
+    "slug": "reddit-senior-software-engineer-infrastructure-engineering",
+    "title": "Senior Software Engineer, Infrastructure Engineering",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Senior"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8331341",
+    "datePosted": "2026-12-22T15:21:21.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Senior Software Engineer, Infrastructure Engineering role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8334880",
@@ -4645,23 +4585,6 @@
     "descriptionSnippet": "Explore this Principal Software Engineer I - CI/CD - Platform Engineering Productivity role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8303798",
-    "slug": "reddit-senior-software-engineer-web-platform",
-    "title": "Senior Software Engineer, Web Platform",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Senior"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8303798",
-    "datePosted": "2026-12-22T15:21:21.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Software Engineer, Web Platform role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8393931",
     "slug": "twilio-staff-fullstack-software-engineer-p4",
     "title": "Staff, Fullstack Software Engineer (P4)",
@@ -4678,6 +4601,23 @@
     "datePosted": "2026-12-09T13:27:39.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Staff, Fullstack Software Engineer (P4) role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8303798",
+    "slug": "reddit-senior-software-engineer-web-platform",
+    "title": "Senior Software Engineer, Web Platform",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Senior"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8303798",
+    "datePosted": "2026-12-22T15:21:21.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Senior Software Engineer, Web Platform role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8262812",
@@ -4801,24 +4741,6 @@
     "descriptionSnippet": "Explore this Principal Software Engineer - Query Engine, Database Internals - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8243010",
-    "slug": "reddit-senior-staff-machine-learning-engineer-ml-understanding",
-    "title": "Senior Staff Machine Learning Engineer, ML Understanding",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "AI / ML",
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8243010",
-    "datePosted": "2026-12-22T15:21:21.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Senior Staff Machine Learning Engineer, ML Understanding role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8447760",
     "slug": "twilio-staff-software-engineer-backend",
     "title": "Staff Software Engineer, Backend",
@@ -4835,6 +4757,24 @@
     "datePosted": "2026-12-09T13:27:39.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Staff Software Engineer, Backend role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8243010",
+    "slug": "reddit-senior-staff-machine-learning-engineer-ml-understanding",
+    "title": "Senior Staff Machine Learning Engineer, ML Understanding",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "AI / ML",
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8243010",
+    "datePosted": "2026-12-22T15:21:21.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Senior Staff Machine Learning Engineer, ML Understanding role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8024057",
@@ -4888,22 +4828,21 @@
     "descriptionSnippet": "Explore this Staff Software Engineer, High Availability and Disaster Recovery role at Stripe. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-pinterest-8240355",
-    "slug": "pinterest-staff-machine-learning-engineer",
-    "title": "Staff Machine Learning Engineer",
+    "id": "gh-pinterest-8230775",
+    "slug": "pinterest-staff-security-software-engineer-detection-response",
+    "title": "Staff Security Software Engineer, Detection & Response",
     "company": "Pinterest",
     "companyLogo": "https://www.google.com/s2/favicons?domain=pinterest.com&sz=128",
-    "location": "San Francisco, CA, US; Remote, US",
+    "location": "Seattle, WA, US; Remote, US",
     "region": "US",
     "workplaceType": "Remote",
     "tags": [
-      "AI / ML",
       "Staff/Lead"
     ],
-    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=8240355",
+    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=8230775",
     "datePosted": "2026-12-18T16:18:52.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Machine Learning Engineer role at Pinterest. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Staff Security Software Engineer, Detection & Response role at Pinterest. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-cloudflare-8456958",
@@ -4958,23 +4897,6 @@
     "descriptionSnippet": "Explore this Principal Software Engineer - Storage Engine - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8172457",
-    "slug": "reddit-software-engineer-consumer-engineering",
-    "title": "Software Engineer, Consumer Engineering",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Software Engineer"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8172457",
-    "datePosted": "2026-12-22T15:21:21.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Software Engineer, Consumer Engineering role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-8258597",
     "slug": "twilio-principal-machine-learning-engineer-l5",
     "title": "Principal, Machine Learning Engineer (L5)",
@@ -4991,6 +4913,23 @@
     "datePosted": "2026-12-09T13:27:38.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Principal, Machine Learning Engineer (L5) role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8172457",
+    "slug": "reddit-software-engineer-consumer-engineering",
+    "title": "Software Engineer, Consumer Engineering",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Software Engineer"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8172457",
+    "datePosted": "2026-12-22T15:21:21.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Software Engineer, Consumer Engineering role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8238592",
@@ -5044,21 +4983,21 @@
     "descriptionSnippet": "Explore this Staff Software Engineer, IAM Control Plane role at Stripe. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-pinterest-8230775",
-    "slug": "pinterest-staff-security-software-engineer-detection-response",
-    "title": "Staff Security Software Engineer, Detection & Response",
+    "id": "gh-pinterest-8262940",
+    "slug": "pinterest-staff-software-engineer",
+    "title": "Staff Software Engineer",
     "company": "Pinterest",
     "companyLogo": "https://www.google.com/s2/favicons?domain=pinterest.com&sz=128",
-    "location": "Seattle, WA, US; Remote, US",
+    "location": "San Francisco, CA, US; Los Angeles, CA, US; Seattle, WA, US; New York, NY, US",
     "region": "US",
-    "workplaceType": "Remote",
+    "workplaceType": "Hybrid/Remote",
     "tags": [
       "Staff/Lead"
     ],
-    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=8230775",
+    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=8262940",
     "datePosted": "2026-12-18T16:18:52.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Security Software Engineer, Detection & Response role at Pinterest. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Staff Software Engineer role at Pinterest. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-cloudflare-8448304",
@@ -5113,23 +5052,6 @@
     "descriptionSnippet": "Explore this Principal Software Engineer - Vector Search - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-reddit-8337444",
-    "slug": "reddit-software-engineer-infrastructure-engineering",
-    "title": "Software Engineer, Infrastructure Engineering",
-    "company": "Reddit",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
-    "location": "Remote - United States",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Software Engineer"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8337444",
-    "datePosted": "2026-12-22T15:21:21.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Software Engineer, Infrastructure Engineering role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
     "id": "gh-twilio-7993959",
     "slug": "twilio-senior-staff-applied-research-software-engineer-emerging-tech",
     "title": "Senior / Staff Applied Research Software Engineer - Emerging Tech",
@@ -5145,6 +5067,23 @@
     "datePosted": "2026-12-09T13:27:37.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Senior / Staff Applied Research Software Engineer - Emerging Tech role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
+    "id": "gh-reddit-8337444",
+    "slug": "reddit-software-engineer-infrastructure-engineering",
+    "title": "Software Engineer, Infrastructure Engineering",
+    "company": "Reddit",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=reddit.com&sz=128",
+    "location": "Remote - United States",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Software Engineer"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/reddit/jobs/8337444",
+    "datePosted": "2026-12-22T15:21:21.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Software Engineer, Infrastructure Engineering role at Reddit. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-7592146",
@@ -5200,21 +5139,21 @@
     "descriptionSnippet": "Explore this AI Engineer role at Stripe. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-pinterest-8262940",
-    "slug": "pinterest-staff-software-engineer",
-    "title": "Staff Software Engineer",
+    "id": "gh-pinterest-8131793",
+    "slug": "pinterest-staff-software-engineer-app-promotion",
+    "title": "Staff Software Engineer, App Promotion ",
     "company": "Pinterest",
     "companyLogo": "https://www.google.com/s2/favicons?domain=pinterest.com&sz=128",
-    "location": "San Francisco, CA, US; Los Angeles, CA, US; Seattle, WA, US; New York, NY, US",
+    "location": "San Francisco, CA, US; Seattle, WA, US; Remote, CA, WA, US",
     "region": "US",
-    "workplaceType": "Hybrid/Remote",
+    "workplaceType": "Remote",
     "tags": [
       "Staff/Lead"
     ],
-    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=8262940",
+    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=8131793",
     "datePosted": "2026-12-18T16:18:52.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Software Engineer role at Pinterest. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Staff Software Engineer, App Promotion  role at Pinterest. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-cloudflare-8401112",
@@ -5269,6 +5208,23 @@
     "descriptionSnippet": "Explore this Senior Full Stack Engineer - Observability role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
+    "id": "gh-twilio-7782805",
+    "slug": "twilio-staff-software-engineer-l4-data-platform",
+    "title": "Staff Software Engineer (L4) Data Platform",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - US",
+    "region": "US",
+    "workplaceType": "Remote",
+    "tags": [
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/7782805",
+    "datePosted": "2026-12-09T13:27:37.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Staff Software Engineer (L4) Data Platform role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-reddit-8247280",
     "slug": "reddit-staff-machine-learning-engineer-ads-ml-efficiency",
     "title": "Staff Machine Learning Engineer, Ads ML Efficiency",
@@ -5285,23 +5241,6 @@
     "datePosted": "2026-12-22T15:21:21.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Staff Machine Learning Engineer, Ads ML Efficiency role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-7782805",
-    "slug": "twilio-staff-software-engineer-l4-data-platform",
-    "title": "Staff Software Engineer (L4) Data Platform",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - US",
-    "region": "US",
-    "workplaceType": "Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/7782805",
-    "datePosted": "2026-12-09T13:27:37.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Software Engineer (L4) Data Platform role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-7525479",
@@ -5356,21 +5295,21 @@
     "descriptionSnippet": "Explore this Full Stack Engineer, Bridge role at Stripe. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-pinterest-8131793",
-    "slug": "pinterest-staff-software-engineer-app-promotion",
-    "title": "Staff Software Engineer, App Promotion ",
+    "id": "gh-pinterest-8258175",
+    "slug": "pinterest-director-machine-learning-engineering-ads-quality",
+    "title": "Director, Machine Learning Engineering, Ads Quality",
     "company": "Pinterest",
     "companyLogo": "https://www.google.com/s2/favicons?domain=pinterest.com&sz=128",
-    "location": "San Francisco, CA, US; Seattle, WA, US; Remote, CA, WA, US",
+    "location": "Palo Alto, CA, US; San Francisco, CA, US",
     "region": "US",
-    "workplaceType": "Remote",
+    "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Staff/Lead"
+      "AI / ML"
     ],
-    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=8131793",
-    "datePosted": "2026-12-18T16:18:52.000Z",
+    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=8258175",
+    "datePosted": "2026-12-18T16:18:51.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Staff Software Engineer, App Promotion  role at Pinterest. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Director, Machine Learning Engineering, Ads Quality role at Pinterest. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-cloudflare-8401108",
@@ -5426,6 +5365,23 @@
     "descriptionSnippet": "Explore this Senior Java Developer - Distributed Systems, Serverless - Elasticsearch role at Elastic. Direct company career opening with high-impact engineering opportunities."
   },
   {
+    "id": "gh-twilio-7966928",
+    "slug": "twilio-tech-lead-sr-principal-engineer-l6",
+    "title": "Tech Lead /Sr. Principal Engineer (L6)",
+    "company": "Twilio",
+    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
+    "location": "Remote - India",
+    "region": "Worldwide",
+    "workplaceType": "Remote",
+    "tags": [
+      "Staff/Lead"
+    ],
+    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/7966928",
+    "datePosted": "2026-12-09T13:27:37.000Z",
+    "source": "Direct ATS",
+    "descriptionSnippet": "Explore this Tech Lead /Sr. Principal Engineer (L6) role at Twilio. Direct company career opening with high-impact engineering opportunities."
+  },
+  {
     "id": "gh-reddit-8237636",
     "slug": "reddit-staff-software-engineer-android-design-system",
     "title": "Staff Software Engineer, Android Design System",
@@ -5442,23 +5398,6 @@
     "datePosted": "2026-12-22T15:21:21.000Z",
     "source": "Direct ATS",
     "descriptionSnippet": "Explore this Staff Software Engineer, Android Design System role at Reddit. Direct company career opening with high-impact engineering opportunities."
-  },
-  {
-    "id": "gh-twilio-7966928",
-    "slug": "twilio-tech-lead-sr-principal-engineer-l6",
-    "title": "Tech Lead /Sr. Principal Engineer (L6)",
-    "company": "Twilio",
-    "companyLogo": "https://www.google.com/s2/favicons?domain=twilio.com&sz=128",
-    "location": "Remote - India",
-    "region": "Worldwide",
-    "workplaceType": "Remote",
-    "tags": [
-      "Staff/Lead"
-    ],
-    "applyUrl": "https://job-boards.greenhouse.io/twilio/jobs/7966928",
-    "datePosted": "2026-12-09T13:27:37.000Z",
-    "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Tech Lead /Sr. Principal Engineer (L6) role at Twilio. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-airbnb-8129371",
@@ -5513,21 +5452,21 @@
     "descriptionSnippet": "Explore this Software Engineer, Intern (Summer) role at Stripe. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-pinterest-8258175",
-    "slug": "pinterest-director-machine-learning-engineering-ads-quality",
-    "title": "Director, Machine Learning Engineering, Ads Quality",
+    "id": "gh-pinterest-6121543",
+    "slug": "pinterest-machine-learning-engineer-epd-ads",
+    "title": "Machine Learning Engineer, EPD Ads",
     "company": "Pinterest",
     "companyLogo": "https://www.google.com/s2/favicons?domain=pinterest.com&sz=128",
-    "location": "Palo Alto, CA, US; San Francisco, CA, US",
+    "location": "San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US",
     "region": "US",
     "workplaceType": "Hybrid/Remote",
     "tags": [
       "AI / ML"
     ],
-    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=8258175",
+    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=6121543",
     "datePosted": "2026-12-18T16:18:51.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Director, Machine Learning Engineering, Ads Quality role at Pinterest. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Machine Learning Engineer, EPD Ads role at Pinterest. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-cloudflare-8401119",
@@ -5652,21 +5591,21 @@
     "descriptionSnippet": "Explore this Staff Full Stack Software Engineer, Link - Consumer Preference role at Stripe. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-pinterest-6121543",
-    "slug": "pinterest-machine-learning-engineer-epd-ads",
-    "title": "Machine Learning Engineer, EPD Ads",
+    "id": "gh-pinterest-7697137",
+    "slug": "pinterest-machine-learning-engineer-ii-responsible-ai",
+    "title": "Machine Learning Engineer II, Responsible AI",
     "company": "Pinterest",
     "companyLogo": "https://www.google.com/s2/favicons?domain=pinterest.com&sz=128",
-    "location": "San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US",
+    "location": "San Francisco, CA, US; Remote, US",
     "region": "US",
-    "workplaceType": "Hybrid/Remote",
+    "workplaceType": "Remote",
     "tags": [
       "AI / ML"
     ],
-    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=6121543",
+    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=7697137",
     "datePosted": "2026-12-18T16:18:51.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Machine Learning Engineer, EPD Ads role at Pinterest. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Machine Learning Engineer II, Responsible AI role at Pinterest. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-cloudflare-8401122",
@@ -5790,21 +5729,21 @@
     "descriptionSnippet": "Explore this Staff Machine Learning Engineer, Financial Connections role at Stripe. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-pinterest-7697137",
-    "slug": "pinterest-machine-learning-engineer-ii-responsible-ai",
-    "title": "Machine Learning Engineer II, Responsible AI",
+    "id": "gh-pinterest-7683977",
+    "slug": "pinterest-principal-engineer-ai-platform",
+    "title": "Principal Engineer, AI Platform",
     "company": "Pinterest",
     "companyLogo": "https://www.google.com/s2/favicons?domain=pinterest.com&sz=128",
     "location": "San Francisco, CA, US; Remote, US",
     "region": "US",
     "workplaceType": "Remote",
     "tags": [
-      "AI / ML"
+      "Staff/Lead"
     ],
-    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=7697137",
+    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=7683977",
     "datePosted": "2026-12-18T16:18:51.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Machine Learning Engineer II, Responsible AI role at Pinterest. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Principal Engineer, AI Platform role at Pinterest. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-cloudflare-8055118",
@@ -5928,9 +5867,9 @@
     "descriptionSnippet": "Explore this Engineering Manager, Machine Learning - Credit Risk role at Stripe. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-pinterest-7683977",
-    "slug": "pinterest-principal-engineer-ai-platform",
-    "title": "Principal Engineer, AI Platform",
+    "id": "gh-pinterest-7683981",
+    "slug": "pinterest-principal-engineer-big-data-platform",
+    "title": "Principal Engineer, Big Data Platform",
     "company": "Pinterest",
     "companyLogo": "https://www.google.com/s2/favicons?domain=pinterest.com&sz=128",
     "location": "San Francisco, CA, US; Remote, US",
@@ -5939,10 +5878,10 @@
     "tags": [
       "Staff/Lead"
     ],
-    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=7683977",
+    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=7683981",
     "datePosted": "2026-12-18T16:18:51.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Engineer, AI Platform role at Pinterest. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Principal Engineer, Big Data Platform role at Pinterest. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-cloudflare-7462801",
@@ -6065,21 +6004,21 @@
     "descriptionSnippet": "Explore this Full Stack Engineer, Enterprise & Ecosystem role at Stripe. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-pinterest-7683981",
-    "slug": "pinterest-principal-engineer-big-data-platform",
-    "title": "Principal Engineer, Big Data Platform",
+    "id": "gh-pinterest-7685466",
+    "slug": "pinterest-principal-software-engineer-ml-media-infra",
+    "title": "Principal Software Engineer, ML & Media Infra",
     "company": "Pinterest",
     "companyLogo": "https://www.google.com/s2/favicons?domain=pinterest.com&sz=128",
-    "location": "San Francisco, CA, US; Remote, US",
+    "location": "Palo Alto, CA; US;  San Francisco, CA, US",
     "region": "US",
-    "workplaceType": "Remote",
+    "workplaceType": "Hybrid/Remote",
     "tags": [
       "Staff/Lead"
     ],
-    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=7683981",
+    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=7685466",
     "datePosted": "2026-12-18T16:18:51.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Engineer, Big Data Platform role at Pinterest. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Principal Software Engineer, ML & Media Infra role at Pinterest. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-cloudflare-8325821",
@@ -6184,21 +6123,21 @@
     "descriptionSnippet": "Explore this High School Internship, Software Engineering (Summer 2027) role at Stripe. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-pinterest-7685466",
-    "slug": "pinterest-principal-software-engineer-ml-media-infra",
-    "title": "Principal Software Engineer, ML & Media Infra",
+    "id": "gh-pinterest-6121551",
+    "slug": "pinterest-sr-machine-learning-engineer-epd-ads",
+    "title": "Sr. Machine Learning Engineer, EPD Ads",
     "company": "Pinterest",
     "companyLogo": "https://www.google.com/s2/favicons?domain=pinterest.com&sz=128",
-    "location": "Palo Alto, CA; US;  San Francisco, CA, US",
+    "location": "San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US",
     "region": "US",
     "workplaceType": "Hybrid/Remote",
     "tags": [
-      "Staff/Lead"
+      "AI / ML"
     ],
-    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=7685466",
+    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=6121551",
     "datePosted": "2026-12-18T16:18:51.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Principal Software Engineer, ML & Media Infra role at Pinterest. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Sr. Machine Learning Engineer, EPD Ads role at Pinterest. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-cloudflare-8325834",
@@ -6303,21 +6242,21 @@
     "descriptionSnippet": "Explore this Software Engineer, Revenue and Financial Automation role at Stripe. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-pinterest-6121551",
-    "slug": "pinterest-sr-machine-learning-engineer-epd-ads",
-    "title": "Sr. Machine Learning Engineer, EPD Ads",
+    "id": "gh-pinterest-7746946",
+    "slug": "pinterest-sr-staff-software-engineer-data-product-platform",
+    "title": "Sr. Staff Software Engineer, Data Product Platform",
     "company": "Pinterest",
     "companyLogo": "https://www.google.com/s2/favicons?domain=pinterest.com&sz=128",
-    "location": "San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US",
+    "location": "San Francisco, CA, US; Remote, US",
     "region": "US",
-    "workplaceType": "Hybrid/Remote",
+    "workplaceType": "Remote",
     "tags": [
-      "AI / ML"
+      "Staff/Lead"
     ],
-    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=6121551",
+    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=7746946",
     "datePosted": "2026-12-18T16:18:51.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Sr. Machine Learning Engineer, EPD Ads role at Pinterest. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Sr. Staff Software Engineer, Data Product Platform role at Pinterest. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-cloudflare-8306486",
@@ -6405,21 +6344,22 @@
     "descriptionSnippet": "Explore this Software Engineer, Vulnerability Management role at Stripe. Direct company career opening with high-impact engineering opportunities."
   },
   {
-    "id": "gh-pinterest-7746946",
-    "slug": "pinterest-sr-staff-software-engineer-data-product-platform",
-    "title": "Sr. Staff Software Engineer, Data Product Platform",
+    "id": "gh-pinterest-8015543",
+    "slug": "pinterest-staff-machine-learning-engineer",
+    "title": "Staff Machine Learning Engineer",
     "company": "Pinterest",
     "companyLogo": "https://www.google.com/s2/favicons?domain=pinterest.com&sz=128",
     "location": "San Francisco, CA, US; Remote, US",
     "region": "US",
     "workplaceType": "Remote",
     "tags": [
+      "AI / ML",
       "Staff/Lead"
     ],
-    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=7746946",
+    "applyUrl": "https://www.pinterestcareers.com/jobs/?gh_jid=8015543",
     "datePosted": "2026-12-18T16:18:51.000Z",
     "source": "Direct ATS",
-    "descriptionSnippet": "Explore this Sr. Staff Software Engineer, Data Product Platform role at Pinterest. Direct company career opening with high-impact engineering opportunities."
+    "descriptionSnippet": "Explore this Staff Machine Learning Engineer role at Pinterest. Direct company career opening with high-impact engineering opportunities."
   },
   {
     "id": "gh-cloudflare-8038898",
